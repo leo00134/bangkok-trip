@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>曼谷六日帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2a22;--hd:#9c3b22;--hd2:#c9573a;--bg1:#fdf3e1;--bg2:#f5dfc0;--card:#fffaf0;--line:#e3b98c;--acc:#9c3b22}
+body[data-tab=transit]{--hd:#6b4266;--hd2:#a2528f;--bg1:#fdeef4;--bg2:#f8d9e6;--card:#fff7fa;--line:#e2a9c4;--acc:#8e3f78}
+body[data-tab=explore]{--hd:#0e5f73;--hd2:#1d8aa0;--bg1:#e8f7f5;--bg2:#cdeceb;--card:#f4fcfb;--line:#8fcfd0;--acc:#0e5f73}
+body[data-tab=buddy]{--hd:#3f6285;--hd2:#5f87ad;--bg1:#eaf3fb;--bg2:#d3e5f4;--card:#f6fafe;--line:#a5c4de;--acc:#3f6285}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"Huninn","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh;max-width:560px;margin:0 auto;padding:0 14px 110px;line-height:1.55;transition:background .4s}
+header{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--hd);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+header small{display:block;font-size:11px;letter-spacing:.14em;color:var(--hd2)}
+header h1{font-size:23px;line-height:1.1}
+.clock{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0 10px;flex-wrap:wrap}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:1px 11px;font-size:13px}
+.pill.on:before{content:"●";color:#2fa36b;margin-right:5px}.pill.off:before{content:"●";color:#c0392b;margin-right:5px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:16px;margin-bottom:14px;box-shadow:0 4px 0 rgba(0,0,0,.07)}
+.band{background:var(--hd);color:#fff;border-radius:24px;padding:14px 18px;margin:6px 0 14px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.band small{display:block;font-size:11px;letter-spacing:.16em;opacity:.8}
+.band h2{font-size:24px;line-height:1.2}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--hd2);margin-bottom:2px}
+h3{font-size:19px;margin-bottom:6px}
+.sub{font-size:13px;opacity:.75}
+.ticker{display:flex;gap:10px;align-items:center;cursor:pointer}
+.ticker .badge{flex:none;width:44px;height:44px;border-radius:12px;background:var(--hd);color:#fff;font-size:13px;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ticker .cnt{margin-left:auto;font-size:12px;opacity:.6;white-space:nowrap}
+.hero{position:relative;border-radius:30px;overflow:hidden;border:3px solid var(--hd2);box-shadow:0 5px 0 rgba(0,0,0,.15);margin-bottom:12px;background:#2b2150}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.hero .txt small{letter-spacing:.14em;font-size:12px}
+.hero .txt h2{font-size:30px;line-height:1.15}
+.hero .chip{position:absolute;left:14px;top:14px;background:rgba(255,250,240,.92);color:var(--ink);border-radius:999px;padding:2px 14px;font-size:13px}
+.float{animation:float 4s ease-in-out infinite}.float2{animation:float 5.5s ease-in-out infinite reverse}
+.drift{animation:drift 16s ease-in-out infinite}.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes drift{50%{transform:translateX(34px)}}@keyframes tw{50%{opacity:.25}}
+.count{display:flex;gap:8px;margin-bottom:12px}
+.count div{flex:1;text-align:center;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:6px 0}
+.count b{display:block;font-size:26px;line-height:1.1;color:var(--acc)}.count span{font-size:12px}
+.days{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px}
+.days button{flex:none;width:92px;text-align:left;font-family:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:20px;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.days button small{display:block;font-size:11px;letter-spacing:.1em;opacity:.7}
+.days button b{display:block;font-size:22px;line-height:1.2}
+.days button.on{background:var(--hd);color:#fff;border-color:var(--hd);animation:pop .45s}
+@keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+.btn{font-family:inherit;font-size:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.main{background:var(--hd);color:#fff;border-color:var(--hd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row .btn{flex:1}
+.tl{position:relative;padding-left:26px;animation:pop .45s}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:3px dashed var(--line)}
+.ev{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:12px}
+.ev:before{content:"";position:absolute;left:-26px;top:14px;width:15px;height:15px;border:3px solid var(--hd);border-radius:50%;background:var(--card)}
+.ev.done:before{background:var(--hd)}.ev.done b{text-decoration:line-through;opacity:.55}
+.ev time{font-size:13px;opacity:.8}
+.ev .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ev .ok{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;color:var(--hd)}
+.ev.done .ok{background:var(--hd);color:#fff}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 9px;margin-right:4px;color:#fff}
+.t-fly{background:#4a8fc0}.t-taxi{background:#d09a1d}.t-hotel{background:#4f9a62}.t-walk{background:#d06a56}.t-food{background:#c4572e}.t-sight{background:#7b5ea7}
+.must{background:#d6402e;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-left:4px}
+.flight{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flight .big{font-size:26px}.flight small{display:block;font-size:12px}
+.flight .mid{flex:1;text-align:center;font-size:12px;border-bottom:3px dashed var(--line);padding-bottom:4px}
+.f-head{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;text-decoration:none;display:block;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+.tile i{font-style:normal;font-size:30px;display:block;line-height:1.2}
+.tile b{display:block;font-size:16px}.tile span{font-size:12px;opacity:.7}
+.tile.sos{border-left:6px solid #c0392b}.tile.sos b{color:#c0392b}
+.tile:active,.btn:active{transform:scale(.96)}
+ul.chk{list-style:none}
+ul.chk li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:2px dotted var(--line)}
+ul.chk li:last-child{border:0}
+ul.chk input{appearance:none;flex:none;width:22px;height:22px;margin-top:2px;border:2px solid var(--hd);border-radius:8px;background:var(--card);cursor:pointer}
+ul.chk input:checked{background:var(--hd)}
+ul.chk input:checked:after{content:"✓";display:block;text-align:center;line-height:18px;font-size:15px;color:#fff}
+ul.chk input:checked+span{text-decoration:line-through;opacity:.5}
+.panel{display:none}.panel.on{display:block}
+input[type=text],input[type=number],input[type=time],select{font-family:inherit;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:7px 10px;background:#fff;color:var(--ink);width:100%}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.frm .full{grid-column:1/-1}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;display:flex;background:var(--card);border-top:2px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;z-index:20}
+nav.tabs button{flex:1;font-family:inherit;border:0;background:none;color:var(--ink);padding:6px 0;border-radius:18px;font-size:13px;cursor:pointer}
+nav.tabs button i{font-style:normal;font-size:22px;display:block;line-height:1.2}
+nav.tabs button.on{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--hd2);animation:pop .4s}
+#top{position:fixed;right:14px;bottom:92px;width:50px;height:50px;border-radius:50%;border:0;background:var(--hd);color:#fff;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.25);z-index:19;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(40,25,20,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 16px 28px;border:2px solid var(--line);animation:up .3s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.thai{font-size:22px;margin:2px 0}
+.phrase{border-bottom:2px dotted var(--line);padding:8px 0;display:flex;gap:8px;align-items:center}
+.phrase div{flex:1}.phrase .btn{flex:none;padding:5px 10px;font-size:13px}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bd{text-align:center;border:2px solid var(--line);border-radius:16px;padding:8px 2px;font-size:11px;filter:grayscale(1);opacity:.45}
+.bd.on{filter:none;opacity:1;background:#fff3c9}.bd i{font-style:normal;font-size:28px;display:block}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.photos figure{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.photos img{width:100%;height:120px;object-fit:cover;display:block}.photos figcaption{padding:4px 8px;font-size:12px}
+.led li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:2px dotted var(--line);list-style:none}
+.wx{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.wx div{flex:none;text-align:center;border:2px solid var(--line);border-radius:14px;padding:4px 10px;font-size:12px;background:#fff}
+.rmn{animation:pop .45s}
+.leaflet-container{font-family:inherit}.rmk{background:var(--hd);color:#fff;border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body data-tab="today">
+
+<header>
+<div class="logo">曼</div>
+<div><small>BANGKOK · 6 DAYS</small><h1>曼谷六日帳</h1></div>
+</header>
+<div class="clock"><span class="pill">🇹🇭 曼谷 <b id="btime">--:--</b></span><span class="pill">🇨🇳 深圳 <b id="stime">--:--</b></span><span class="pill on" id="net">已連線</span></div>
+
+<!-- 今天 -->
+<main class="panel on" id="p-today">
+<div class="card ticker" id="ticker"><div class="badge" id="tk-b">提醒</div><div><div id="tk-t" style="font-size:14px"></div></div><div class="cnt" id="tk-c"></div></div>
+
+<div class="hero">
+<svg viewBox="0 0 400 300" role="img" aria-label="曼谷黃昏插圖">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2150"/><stop offset=".55" stop-color="#9a4a7a"/><stop offset="1" stop-color="#f2a35e"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#sky)"/>
+<g class="twinkle"><circle cx="40" cy="40" r="2" fill="#fff"/><circle cx="120" cy="22" r="1.6" fill="#fff"/><circle cx="260" cy="48" r="2" fill="#fff"/><circle cx="360" cy="30" r="1.8" fill="#fff"/></g>
+<circle cx="320" cy="82" r="24" fill="#ffe9a8" class="float2"/>
+<g class="drift" opacity=".9"><ellipse cx="90" cy="86" rx="40" ry="11" fill="#f9d4c4"/><ellipse cx="120" cy="80" rx="24" ry="9" fill="#f9d4c4"/></g>
+<g class="float"><path d="M140 62 q36 -14 80 0 q-36 14 -80 0z" fill="#fff"/><path d="M180 64 l-14 20 h16z M180 60 l-14 -18 h16z" fill="#f2a497"/></g>
+<!-- 河 -->
+<rect y="212" width="400" height="88" fill="#3d6f93"/>
+<g fill="none" stroke="#a8d3e6" stroke-width="2" opacity=".7"><path d="M10 232 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M0 256 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g>
+<!-- 鄭王廟 prang -->
+<g fill="#f5e6c8" stroke="#6b3a2a" stroke-width="2.5" stroke-linejoin="round">
+<path d="M160 214 v-28 h80 v28z"/>
+<path d="M172 186 v-28 h56 v28z"/>
+<path d="M184 158 v-22 h32 v22z"/>
+<path d="M192 136 q8 -52 16 0z" fill="#f9d98a"/>
+<path d="M200 84 v-16" stroke="#6b3a2a"/>
+<path d="M120 214 v-18 l14 -22 l14 22 v18z" fill="#f2c9a0"/><path d="M252 214 v-18 l14 -22 l14 22 v18z" fill="#f2c9a0"/>
+</g>
+<g fill="#e87d5a"><circle cx="200" cy="170" r="4"/><circle cx="186" cy="198" r="3.5"/><circle cx="214" cy="198" r="3.5"/></g>
+<!-- 燈籠 -->
+<g class="float"><path d="M20 120 q180 40 360 0" fill="none" stroke="#6b3a2a" stroke-width="2"/>
+<g fill="#ff6b4a" stroke="#6b3a2a" stroke-width="2"><ellipse cx="70" cy="140" rx="9" ry="12"/><ellipse cx="130" cy="150" rx="9" ry="12"/><ellipse cx="270" cy="150" rx="9" ry="12"/><ellipse cx="330" cy="140" rx="9" ry="12"/></g></g>
+<!-- 長尾船 -->
+<g class="float2" stroke="#3b2a22" stroke-width="2.5" stroke-linejoin="round"><path d="M40 244 h90 l-12 14 h-70z" fill="#f2a497"/><path d="M130 244 l34 -8" fill="none"/><rect x="62" y="232" width="40" height="12" rx="3" fill="#f6d27a"/></g>
+<!-- 嘟嘟車 -->
+<g class="float" stroke="#3b2a22" stroke-width="2.5" stroke-linejoin="round"><path d="M250 270 h96 v-22 q0 -16 -16 -16 h-52 q-28 0 -28 22z" fill="#58b36b"/><path d="M262 232 h62 v-14 q-30 -10 -62 0z" fill="#f6d27a"/><rect x="270" y="238" width="22" height="14" rx="4" fill="#a8d3e6"/><circle cx="274" cy="274" r="13" fill="#fffaf0"/><circle cx="326" cy="274" r="13" fill="#fffaf0"/><circle cx="274" cy="274" r="3" fill="#3b2a22"/><circle cx="326" cy="274" r="3" fill="#3b2a22"/></g>
+</svg>
+<div class="chip" id="h-chip">BANGKOK · DAY 01</div>
+<div class="txt"><small id="h-en">THAILAND</small><h2 id="h-title">抵達曼谷</h2><small id="h-date">2026.12.11 — 12.16</small></div>
+</div>
+
+<div class="count"><div><b id="cd">-</b><span>天</span></div><div><b id="ch">-</b><span>時</span></div><div><b id="cm">-</b><span>分</span></div></div>
+<p class="sub" style="margin:-4px 0 12px;text-align:center" id="cd-note">距離出發（12/11 09:00 深圳）</p>
+
+<div class="days" id="days"></div>
+
+<div class="card" id="next">
+<div class="eyebrow" id="nx-e">NEXT STOP · 下一站</div>
+<h3 id="nx-t"></h3>
+<div class="sub" id="nx-d"></div>
+<div class="row"><a class="btn main" href="#tl-anchor" id="nx-b">查看本日行程 ↓</a><a class="btn" id="nx-map" target="_blank" rel="noopener">📍 地圖 ↗</a></div>
+</div>
+
+<div class="card" id="wx-card"><div class="eyebrow">WEATHER · 天氣</div><div id="wx-now" class="sub">載入中…</div><div class="wx" id="wx-days"></div></div>
+
+<div class="band"><small>ROUTE MAP</small><h2 id="rm-h">每日路線圖</h2></div>
+<div class="card" id="rm-card">
+<div id="rm-map" style="height:260px;border-radius:18px;margin-bottom:10px;display:none"></div>
+<div id="rm-svg"></div>
+<div class="row"><a class="btn main" id="rm-g" target="_blank" rel="noopener">在 Google Maps 開啟含選逛點的路線 ↗</a></div>
+<p class="sub" id="rm-note" style="margin-top:8px"></p>
+</div>
+
+<div id="tl-anchor"></div>
+<div class="band"><small>ITINERARY</small><h2 id="tl-h">本日行程</h2></div>
+<div class="tl" id="tl"></div>
+<div class="card" style="margin-top:6px">
+<b>＋ 新增行程</b>
+<div class="frm">
+<input type="time" id="a-t"><select id="a-tag"><option value="sight">景點</option><option value="food">美食</option><option value="taxi">交通</option><option value="walk">步行</option><option value="hotel">住宿</option></select>
+<input type="text" class="full" id="a-title" placeholder="想做什麼？例如：鄭王廟">
+<input type="text" class="full" id="a-place" placeholder="地點（選填，用來產生地圖連結）">
+<label class="full sub"><input type="checkbox" id="a-must"> 標為「必去」</label>
+<button class="btn main full" id="a-go">加入這一天</button>
+</div></div>
+
+<div class="band"><small>FLIGHTS</small><h2>航班</h2></div>
+<div class="card"><div class="f-head"><span><span class="tag t-fly">去程</span>CZ8075</span><span>12/11（五）</span></div>
+<div class="flight"><div><span class="big">09:00</span><small>深圳寶安 T3</small></div><div class="mid">約 3 小時</div><div style="text-align:right"><span class="big">11:10</span><small>曼谷素萬那普 T1</small></div></div>
+<a class="btn" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.google.com/search?q=CZ8075+flight+status">查航班動態 ↗</a></div>
+<div class="card"><div class="f-head"><span><span class="tag t-walk">回程</span>CZ8076</span><span>12/16（三）</span></div>
+<div class="flight"><div><span class="big">12:10</span><small>曼谷素萬那普 T1</small></div><div class="mid">約 3 小時</div><div style="text-align:right"><span class="big">16:05</span><small>深圳寶安 T3</small></div></div>
+<a class="btn" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.google.com/search?q=CZ8076+flight+status">查航班動態 ↗</a></div>
+<p class="sub">南方航空經濟艙・訂單 1128152616328715・總計 ¥4294（時間為當地時間）</p>
+
+<div class="band"><small>STAY</small><h2>住宿</h2></div>
+<div class="card"><h3>曼谷戴維斯酒店 ★★★★</h3>
+<p><span class="tag t-hotel">入住</span>12/11（五）14:00–23:30</p>
+<p><span class="tag t-walk">退房</span>12/16（三）07:00–12:00</p>
+<p class="sub" style="margin-top:6px">📍 88 Sukhumvit 24, Klongtoey, 10110 曼谷<br>📞 +66 2 260 8000（Booking.com 訂房，自動刷卡）</p>
+<div class="row"><a class="btn main" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=88+Sukhumvit+24+Klongtoey+Bangkok+10110">📍 地圖 ↗</a><a class="btn" href="tel:+6622608000">📞 打給飯店</a></div>
+<p class="sub" style="margin-top:8px">設施：泳池、SPA 按摩（需預約）、早餐（可能要加價約 ฿220，房價是否含早餐待確認）。離最近的 BTS Phrom Phong 步行約 14–15 分鐘（各訂房網資料，天熱或拉行李會更久），出門建議搭計程車／叫車到 BTS 站，或直接叫車到目的地。</p></div>
+</main>
+
+<!-- 交通 -->
+<main class="panel" id="p-transit">
+<div class="band"><small>ROUTE &amp; CONNECTIONS</small><h2>今日交通</h2><span class="pill" style="color:var(--ink);margin-top:6px;display:inline-block" id="tr-day"></span></div>
+<div class="card"><span style="font-size:24px">🚦</span> <span class="sub" style="font-size:14px;opacity:1">時間是你<b>預排</b>的行程，不是實際班次。航班、塞車、地鐵狀況請用下方按鈕查最新資訊。</span></div>
+<div class="card"><div class="eyebrow">NEXT PLANNED MOVE</div><h3 id="tm-t">—</h3><div class="sub" id="tm-d"></div><div class="row"><a class="btn main" id="tm-map" target="_blank" rel="noopener">Google Maps 查交通 ↗</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=88+Sukhumvit+24+Klongtoey+Bangkok+10110">今晚飯店</a></div></div>
+<div class="band"><small>TODAY TRANSFERS</small><h2>每一段怎麼走</h2></div>
+<div id="moves"></div>
+<div class="card"><h3>交通小提醒</h3><ul class="sub" style="padding-left:18px;opacity:1;font-size:14px">
+<li>叫計程車請司機「跳錶」，或用 Grab 等叫車 App 先看價格。</li>
+<li>曼谷尖峰時段塞車嚴重，退房日（12/16）去機場請預留充裕時間。</li>
+<li>捷運／地鐵路線以 Google Maps 為準。</li></ul></div>
+</main>
+
+<!-- 探索 -->
+<main class="panel" id="p-explore">
+<div class="band"><small>EXPLORE THE STREETS</small><h2>探索附近</h2></div>
+<div class="card"><div class="eyebrow">FOOD RADAR · 美食雷達</div><h3>想吃點什麼？</h3><p class="sub" style="margin-bottom:10px">直接開 Google Maps，看飯店附近的真實店家、評價與營業時間，不顯示未查證的店名。</p><div class="grid2" id="food"></div></div>
+<div class="band"><small>PLACES</small><h2>搜尋行程景點</h2></div>
+<div class="card"><div class="grid2" id="places"></div></div>
+</main>
+
+<!-- 旅伴 -->
+<main class="panel" id="p-buddy">
+<div class="band"><small>FREE TRAVEL TOOLS</small><h2>免費旅行工具</h2></div>
+<div class="grid2">
+<button class="tile" data-open="o-thai"><i>ก</i><b>泰語應急卡</b><span>常用泰文＋一鍵複製</span></button>
+<button class="tile" data-open="o-ledger"><i>💵</i><b>旅行小帳本</b><span>泰銖記帳／人民幣換算</span></button>
+<button class="tile" data-open="o-photo"><i>📷</i><b>照片回憶</b><span>站點照片與筆記</span></button>
+<button class="tile" data-open="o-ach"><i>🏅</i><b>冒險成就</b><span id="ach-sub">解鎖 8 種徽章</span></button>
+<button class="tile" data-open="o-poster"><i>🎨</i><b>紀念海報</b><span>免費生成 PNG</span></button>
+<button class="tile" data-open="o-lists"><i>✅</i><b>清單</b><span>待辦／出發前／行李</span></button>
+</div>
+<div class="band" style="margin-top:18px"><small>TRAVEL ESSENTIALS</small><h2>隨身旅行支援</h2></div>
+<div class="grid2">
+<button class="tile" data-open="o-offline"><i>🗺️</i><b>離線資訊卡</b><span>航班＋飯店，建議截圖</span></button>
+<button class="tile sos" data-open="o-sos"><i>🆘</i><b>旅行 SOS</b><span>急難求助與飯店資訊</span></button>
+<button class="tile" data-open="o-flightnote"><i>✈️</i><b>航班提醒</b><span>值機與出發時間</span></button>
+<button class="tile" data-open="o-install"><i>📱</i><b>安裝 App</b><span>放到手機主畫面</span></button>
+</div>
+</main>
+
+<button id="top" aria-label="回頁首">↑</button>
+<nav class="tabs">
+<button data-tab="today" class="on"><i>🗓️</i>今天</button>
+<button data-tab="transit"><i>🚆</i>交通</button>
+<button data-tab="explore"><i>🔎</i>探索</button>
+<button data-tab="buddy"><i>🐘</i>旅伴</button>
+</nav>
+
+<!-- 彈出面板 -->
+<div class="ov" id="o-thai"><div class="sheet"><h3>泰語應急卡</h3><p class="sub">點「複製」或直接把畫面給對方看。</p><div id="phrases"></div></div></div>
+<div class="ov" id="o-ledger"><div class="sheet"><h3>旅行小帳本</h3>
+<div class="frm"><input type="text" id="l-n" placeholder="項目"><input type="number" id="l-a" placeholder="泰銖 THB" inputmode="decimal"><div class="full sub">匯率：1 THB ＝ <input type="number" id="l-r" step="0.001" style="width:90px;display:inline"> CNY（請自行依當天匯率調整）</div><button class="btn main full" id="l-go">記一筆</button></div>
+<p style="margin:12px 0 4px"><b>合計：<span id="l-sum">0</span> THB ≈ <span id="l-cny">0</span> CNY</b></p><ul class="led" id="l-list"></ul></div></div>
+<div class="ov" id="o-photo"><div class="sheet"><h3>照片回憶</h3><p class="sub">照片只存在這支手機的瀏覽器，會自動縮小。</p>
+<div class="frm"><input type="text" class="full" id="p-cap" placeholder="這張照片的筆記（選填）"><input type="file" class="full" id="p-f" accept="image/*"></div><div class="photos" id="p-list"></div></div></div>
+<div class="ov" id="o-ach"><div class="sheet"><h3>冒險成就</h3><div class="badges" id="badges"></div></div></div>
+<div class="ov" id="o-poster"><div class="sheet"><h3>紀念海報</h3><canvas id="cv" width="1080" height="1350" style="width:100%;border-radius:16px;border:2px solid var(--line)"></canvas><div class="row"><button class="btn main" id="po-dl">下載 PNG</button></div></div></div>
+<div class="ov" id="o-lists"><div class="sheet"><h3>待辦</h3><ul class="chk" data-key="todo" data-items="確認機場到飯店的交通方式|決定每天想去的景點|預訂想去的餐廳／活動|換好泰銖或確認刷卡方式|確認 KKday 12/14 憑證與集合時間（09:00 Adagio Bangkok）|確認人妖秀（12/13）訂位與泰拳（12/12）票"></ul>
+<h3 style="margin-top:14px">出發前清單</h3><ul class="chk" data-key="before" data-items="護照效期與入境規定確認|依規定備妥入境所需資料|航班線上值機、確認登機口|手機網路（eSIM／漫遊）設定好|信用卡國外刷卡額度與通知|訂房確認信與機票截圖存手機"></ul>
+<h3 style="margin-top:14px">行李清單</h3><ul class="chk" data-key="pack" data-items="護照、機票、訂房確認|手機、充電器、行動電源|萬用轉接頭|夏季輕便衣物、薄外套（室內冷氣強）|防曬、雨具、舒適步行鞋|個人藥品與盥洗用品"></ul></div></div>
+<div class="ov" id="o-offline"><div class="sheet"><h3>離線資訊卡</h3><p class="sub">沒網路時用：請先截圖存進相簿。</p>
+<p><b>CZ8075</b> 12/11 09:00 深圳 T3 → 11:10 曼谷 T1<br><b>CZ8076</b> 12/16 12:10 曼谷 T1 → 16:05 深圳 T3</p>
+<p style="margin-top:8px"><b>曼谷戴維斯酒店（Davis Bangkok）</b><br>88 Sukhumvit 24, Klongtoey, Bangkok 10110<br>+66 2 260 8000<br>入住 12/11 14:00 後・退房 12/16 12:00 前</p>
+<p style="margin-top:8px"><b>12/14（一）KKday 一日遊</b>：09:00 集合（Adagio Bangkok 大廳，BTS Phrom Phong 附近，待確認，以 KKday 憑證為準）</p>
+<p style="margin-top:8px">機票訂單：1128152616328715<br>旅遊警察 1155・報警 191・救護 1669</p></div></div>
+<div class="ov" id="o-sos"><div class="sheet"><h3 style="color:#c0392b">旅行 SOS</h3>
+<p><b>緊急電話（泰國）</b></p>
+<div class="row"><a class="btn" href="tel:1155">旅遊警察 1155</a><a class="btn" href="tel:191">報警 191</a><a class="btn" href="tel:1669">救護 1669</a></div>
+<p style="margin-top:14px"><b>飯店</b><br>Davis Bangkok（曼谷戴維斯酒店）<br>88 Sukhumvit 24, Klongtoey, Bangkok 10110</p>
+<div class="row"><a class="btn main" href="tel:+6622608000">📞 +66 2 260 8000</a><button class="btn" data-copy="Davis Bangkok, 88 Sukhumvit 24, Klongtoey, Bangkok 10110">複製英文地址</button></div>
+<p style="margin-top:14px" class="sub">航班 CZ8075／CZ8076・南方航空訂單 1128152616328715。護照與信用卡掛失電話請另外存手機。</p></div></div>
+<div class="ov" id="o-flightnote"><div class="sheet"><h3>航班提醒</h3><p>去程 CZ8075：12/11 09:00 深圳寶安 T3 起飛，建議 06:30 前到機場。</p><p style="margin-top:8px">回程 CZ8076：12/16 12:10 曼谷素萬那普 T1 起飛，飯店退房 07:00 起，建議 09:00 前抵達機場。</p><p class="sub" style="margin-top:8px">以上抵達時間是建議值，請依航空公司通知調整。</p></div></div>
+<div class="ov" id="o-install"><div class="sheet"><h3>安裝成 App</h3><p>iPhone：用 Safari 開啟 → 分享 → 加入主畫面。<br>Android：Chrome 選單 → 加到主畫面。</p><p class="sub" style="margin-top:8px">這份頁面是在 Codync 裡的 Artifact；要放到主畫面，需要先匯出成一般網址。需要的話跟我說。</p></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ld=(k,d)=>{try{const v=localStorage.getItem("bkk2-"+k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem("bkk2-"+k,JSON.stringify(v))}catch(e){}};
+const HOTEL="88 Sukhumvit 24, Klongtoey, Bangkok 10110";
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const dir=(a,b)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b);
+const AIRP="Suvarnabhumi Airport, Bangkok";
+const TAG={fly:"飛機",taxi:"交通",hotel:"住宿",walk:"步行",food:"美食",sight:"景點"};
+const H=[13.7219,100.5663],T21=[13.7379,100.5593],TNM=[13.7665,100.5695],CHA=[13.8003,100.5511],RAJ=[13.7610,100.5088],GP=[13.7494,100.4919],WP=[13.7463,100.4927],WA=[13.7439,100.4885],ASI=[13.7042,100.5027],SIAM=[13.7446,100.5331],ERA=[13.7443,100.5404],BIGC=[13.7470,100.5408],CW=[13.7466,100.5390],AIR=[13.6819,100.7486],MAE=[13.4077,100.0009],DAM=[13.5198,99.9594],AMP=[13.4249,99.9555];
+const KK="https://www.kkday.com/zh-tw/product/1708-bangkok-tour-damnoen-saduak-floating-market-maeklong-railway-market-amphawa-firefly-watching-thailand";
+const days=[
+{date:"2026-12-11",l:"12/11",wk:"五",city:"曼谷",title:"抵達＋Terminal 21＋曼谷大橋煙火",en:"ARRIVAL & FIREWORKS",
+ route:[{n:"素萬那普機場",ll:AIR,q:AIRP,by:"叫車 45–60 分，或機場快線＋BTS 50–65 分"},{n:"飯店 Davis（入住）",ll:H,q:HOTEL,by:"叫車約 10–15 分"},{n:"Terminal 21",opt:["HARNN 香氛", "HARNN Terminal 21 Asok"],ll:T21,q:"Terminal 21 Bangkok",by:"叫車約 50–70 分（傍晚尖峰，待確認）"},{n:"曼谷大橋（Krungthep Bridge）",ll:null,q:"Krungthep Bridge Bangkok",by:"叫車約 40–60 分（夜間，待確認）"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+ ev:[
+ {id:"a1",t:"09:00",tag:"fly",title:"深圳寶安 T3 起飛 CZ8075",d:"建議 06:30 前抵達機場",place:"Shenzhen Bao'an International Airport T3"},
+ {id:"a2",t:"11:10",tag:"fly",title:"抵達曼谷素萬那普 T1",d:"入境、領行李",place:AIRP},
+ {id:"a3",t:"12:30",tag:"taxi",title:"前往飯店",d:"方式一：計程車／叫車約 45–60 分鐘、約 ฿500–650（含機場附加費與過路費，各來源不一）；方式二：機場快線 City Line 到 Phaya Thai（約 30 分、฿45）轉 BTS 到 Phrom Phong，全程約 50–65 分、約 ฿80–90，再走或叫車約 15 分到飯店。14:00 前到可先寄放行李（請向飯店確認）",from:AIRP,to:HOTEL,place:HOTEL},
+ {id:"a4",t:"14:00",tag:"hotel",title:"飯店入住、放行李",d:"入住時間 14:00–23:30；放好行李就出門，之後只有晚上回飯店",place:HOTEL},
+ {id:"a5",opt:["HARNN 香氛", "從 Asok 空橋入口進館，到 M 樓 KIM416 櫃位約 2–5 分鐘。可試聞泰式香氛、挑護手禮物。10:00–22:00，商場每日開放，櫃位未另列公休。", "HARNN Terminal 21 Asok", "https://www.terminal21.co.th/asok/shop/detail/en/1112/harnn"],t:"16:00",tag:"sight",title:"Terminal 21 逛街・Pier 21 美食街",d:"從飯店叫車約 10–15 分鐘；商場每日 10:00–22:00。16:00–17:30 逛街，Pier 21 美食街可先吃點東西",place:"Terminal 21 Bangkok",must:1},
+{id:"a6",t:"17:45",tag:"taxi",title:"前往曼谷大橋河岸",d:"從 Terminal 21 叫車過去，傍晚尖峰預留 50–70 分鐘；20:45 前一小時抵達較保險。觀賞點未查到官方公告，到時用 Google Maps 找橋邊河岸",from:"Terminal 21 Bangkok",to:"Krungthep Bridge Bangkok"},
+{id:"a7",t:"19:30",tag:"food",title:"河岸晚餐・等煙火",d:"在橋附近找地方用餐、佔位。最佳觀賞點、人潮與管制「待確認」；同晚 Rama III 橋 20:30–21:00 全橋封閉，叫車請避開該橋",place:"Krungthep Bridge Bangkok"},
+{id:"a8",t:"20:45",tag:"sight",title:"曼谷大橋煙火（Vijit Chao Phraya 2026）",d:"依泰國觀光局公布，曼谷大橋（Krungthep Bridge）12/4 與 12/11 各一場、20:45；同晚拉瑪八世橋、紀念橋也有煙火。免費，活動可能因天候調整，出發前再確認",place:"Krungthep Bridge Bangkok",must:1},
+{id:"a9",t:"21:30",tag:"taxi",title:"回飯店",d:"叫車約 40–60 分鐘（散場人潮多，先叫車或先走遠一點再叫）；夜深 BTS 可能已停駛",from:"Krungthep Bridge Bangkok",to:HOTEL}]},
+{date:"2026-12-12",l:"12/12",wk:"六",city:"曼谷",title:"市集＋泰拳＋火車夜市",en:"MARKET, MUAY THAI & NIGHT MARKET",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 40 分（或 BTS 約 30 分）"},{n:"洽圖洽週末市集",opt:["JJ Mall", "JJ Mall Chatuchak"],ll:CHA,q:"Chatuchak Weekend Market",by:"叫車約 30–40 分（傍晚尖峰更久）"},{n:"拉差丹能泰拳場",ll:RAJ,q:"Rajadamnern Stadium Bangkok",by:"叫車"},{n:"拉差達火車頭夜市",ll:TNM,q:"Esplanade Ratchada Bangkok",by:"叫車約 20–30 分（待確認）"},{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 30–40 分"}],
+ ev:[
+ {id:"b1",t:"07:30",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認（Booking 確認頁未顯示）",place:HOTEL},
+ {id:"b2",t:"08:30",tag:"taxi",title:"前往洽圖洽市集",d:"叫車約 40 分鐘（塞車更久）；或走／叫車到 BTS Phrom Phong，搭 BTS 約 30 分到 Mo Chit 站",from:HOTEL,to:"Chatuchak Weekend Market"},
+ {id:"b3",t:"09:30",tag:"sight",title:"洽圖洽週末市集",d:"週六日營業，約 09:00–18:00；早點去避開高溫",place:"Chatuchak Weekend Market",must:1},
+ {id:"b4",t:"13:00",tag:"food",title:"午餐（建議）",d:"洽圖洽市集內美食很多，直接在市集吃；今天不回飯店",place:"Chatuchak Weekend Market food"},
+ {id:"b5",opt:["JJ Mall", "從市集靠 Kamphaeng Phet 2 路一側步行約 5–10 分鐘，到 588 號室內商場逛家飾、工藝品。每日 10:00–19:00；看完直接從商場叫車去泰拳場。", "JJ Mall Chatuchak", "https://www.youtube.com/watch?v=cTBunFvG26Q"],t:"14:30",tag:"walk",title:"洽圖洽午後自由逛街",d:"在市集附近咖啡店吹冷氣，或逛 JJ Mall／Mo Chit 一帶，避開午後高溫，再前往泰拳場",place:"JJ Mall Chatuchak Bangkok"},
+ {id:"b6",t:"16:30",tag:"taxi",title:"前往拉差丹能泰拳場",d:"從市集或 JJ Mall 叫車，預留塞車時間；開門 18:00，可先在附近吃晚餐（建議）",from:"Chatuchak Weekend Market",to:"Rajadamnern Stadium Bangkok"},
+ {id:"b7",t:"18:00",tag:"sight",title:"泰拳比賽（Rajadamnern 週六 World Series）",d:"開門約 18:00；賽程與票價待確認，官網 rajadamnern.com/tickets",place:"Rajadamnern Stadium Bangkok",must:1},
+{id:"b8",t:"22:00",tag:"taxi",title:"前往拉差達火車頭夜市",d:"從泰拳場叫車，結束時間待確認；原排 12/11，為了看煙火移到今晚。若太累或夜市沒開，直接回飯店",from:"Rajadamnern Stadium Bangkok",to:"Esplanade Ratchada Bangkok"},
+{id:"b9",t:"22:30",tag:"sight",title:"拉差達火車頭夜市",d:"保留原訂 Esplanade 後方站點。3 月重開後又有停業消息，12 月營業與打烊時間尚未確認；出發前請核實，若未開就回飯店",place:"Esplanade Ratchada Bangkok",must:1},
+{id:"b10",t:"23:45",tag:"taxi",title:"回飯店",d:"叫車約 30–40 分鐘；夜深 BTS 可能已停駛",from:"Esplanade Ratchada Bangkok",to:HOTEL}]},
+{date:"2026-12-13",l:"12/13",wk:"日",city:"曼谷",title:"皇宮寺廟＋暹羅博物館＋河濱夜市",en:"OLD CITY & ASIATIQUE",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車 45–60 分（早上尖峰更久）"},{n:"大皇宮",ll:GP,q:"Grand Palace Bangkok",by:"步行約 10 分"},{n:"臥佛寺",ll:WP,q:"Wat Pho Bangkok",by:"步行約 10–15 分（待確認）"},{n:"暹羅博物館",ll:null,q:"Museum Siam Bangkok",by:"走到 Tha Tien 碼頭搭過河小船（約 5 分）"},{n:"鄭王廟",ll:WA,q:"Wat Arun Bangkok",by:"叫車約 30–40 分，或河船轉接駁船"},{n:"Asiatique 夜市",opt:["Asiatique Sky 摩天輪", "Asiatique Sky Bangkok"],ll:ASI,q:"Asiatique The Riverfront",by:"叫車約 30–40 分"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+ ev:[
+ {id:"c1",t:"07:45",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認",place:HOTEL},
+ {id:"c2",t:"08:15",tag:"taxi",title:"前往大皇宮",d:"叫車約 45–60 分鐘（早上尖峰會更久）",from:HOTEL,to:"Grand Palace Bangkok"},
+ {id:"c3",t:"09:00",tag:"sight",title:"大皇宮（含玉佛寺）",d:"門票 ฿500；約 08:30–15:30（最後入場 15:30）；需遮肩膀與膝蓋，短褲無袖不能進",place:"Grand Palace Bangkok",must:1},
+ {id:"c4",t:"11:30",tag:"sight",title:"臥佛寺",d:"從大皇宮步行約 10 分鐘；門票約 ฿300、約 08:00–18:30（各來源不一，待確認）；同樣要遮肩膝",place:"Wat Pho Bangkok",must:1},
+{id:"c5",t:"12:45",tag:"food",title:"午餐",d:"臥佛寺附近用餐；今天不回飯店",place:"restaurant near Wat Pho Bangkok"},
+{id:"c5b",t:"13:45",tag:"sight",title:"暹羅博物館（Museum Siam）",d:"在 Sanam Chai Rd，從臥佛寺步行約 10–15 分鐘（待確認）；開放週二至日 10:00–18:00，週一休館（12/13 週日有開）；門票多數來源 ฿100，少數寫 ฿300，待確認；室內有冷氣，適合避開午後高溫。預留約 1.5 小時",place:"Museum Siam Bangkok",must:1},
+ {id:"c6",t:"16:00",tag:"sight",title:"鄭王廟（看夕陽）",d:"從博物館走到 Tha Tien 碼頭搭過河小船（約 5 分）；門票 ฿200；約 08:00–18:00（最後入場 17:30）；可爬塔看河景；12 月日落約 17:50（待確認），16:00 到可逛約 1.5 小時、拍黃昏光線",place:"Wat Arun Bangkok",must:1},
+ {id:"c7",t:"17:30",tag:"taxi",title:"前往河濱夜市 Asiatique",d:"叫車約 30–40 分；或搭河船到 Sathorn（Saphan Taksin）碼頭轉搭免費接駁船（約 16:00–23:30，待確認）",from:"Wat Arun Bangkok",to:"Asiatique The Riverfront"},
+ {id:"c8",opt:["Asiatique Sky 摩天輪", "從河岸接駁碼頭沿園區步道約 3–7 分鐘。每日 16:00–24:00，一圈體驗約 20 分鐘。若排隊會趕不上 Calypso 報到，就看完秀再搭。", "Asiatique Sky Bangkok", "https://www.asiatique-sky.com/opening-hours"],t:"18:15",tag:"sight",title:"碼頭夜市 Asiatique The Riverfront",d:"晚餐、逛街、摩天輪；園區每日 11:00–24:00",place:"Asiatique The Riverfront",must:1},
+ {id:"c9",t:"19:15",tag:"sight",title:"人妖秀（Calypso Cabaret）",d:"場次各來源不一：2025 年 8 月起約 19:15／21:00 兩場，也有 19:45／21:00 的說法（待確認）；票價約 ฿900–1,800，建議先訂位並確認週日有演",place:"Calypso Cabaret Asiatique",must:1},
+ {id:"c10",t:"21:30",tag:"taxi",title:"回飯店",d:"最後一班免費接駁船約 23:00（待確認）；回 Sukhumvit 24 建議叫車，深夜 BTS 可能已停駛",from:"Asiatique The Riverfront",to:HOTEL}]},
+{date:"2026-12-14",l:"12/14",wk:"一",city:"曼谷",title:"美功＆水上市場一日遊",en:"KKDAY DAY TOUR",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"步行或叫車到 Adagio Bangkok（Phrom Phong 附近）"},{n:"集合點 Adagio Bangkok",ll:null,q:"Adagio Bangkok",by:"團體車，約 2 小時（待確認）"},{n:"美功鐵路市場",ll:MAE,q:"Maeklong Railway Market",by:"團體車"},{n:"丹嫩莎朵水上市場",ll:DAM,q:"Damnoen Saduak Floating Market",by:"團體車"},{n:"After the Rain 叢林咖啡廳",ll:null,q:"After the Rain Coffee & Gallery",by:"團體車回曼谷"},{n:"截圖下車區：Rama 9",opt:["JODD FAIRS Ratchada", "JODD FAIRS Ratchada 129 Ratchadaphisek Road"],ll:null,q:"Phra Ram 9 MRT Bangkok",by:"MRT 轉 BTS 或叫車回飯店（約 30–40 分，待確認）"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+ ev:[
+ {id:"m1",t:"07:30",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認；今天整天是 KKday 一日遊，白天不回飯店",place:HOTEL},
+ {id:"m2",t:"08:30",tag:"walk",title:"前往集合點 Adagio Bangkok",d:"集合點在 BTS Phrom Phong E5（3 號出口）附近的 Adagio Bangkok 大廳，離 Davis 很近，可叫車或步行；預留 20–30 分鐘（實際距離待確認）",from:HOTEL,to:"Adagio Bangkok"},
+ {id:"m3",t:"09:00",tag:"sight",title:"KKday 一日遊集合出發",d:"商品：美功鐵道市場＋丹嫩莎朵水上市場一日遊，行程約 8 小時（平日梯次：週一至週四）。請確認是否已預訂與憑證集合時間；行程可能因交通或天候調整，依導遊指示。商品連結："+KK,place:"Adagio Bangkok",must:1},
+ {id:"m4",t:"11:00",tag:"sight",title:"美功鐵道市場",d:"看攤販收起攤位讓火車通過；火車時刻以現場為準（待確認）",place:"Maeklong Railway Market",must:1},
+ {id:"m5",t:"12:00",tag:"sight",title:"丹嫩莎朵水上市場",d:"水上市場探險；船費與午餐是否含在團費內待確認",place:"Damnoen Saduak Floating Market",must:1},
+ {id:"m6",t:"13:30",tag:"sight",title:"After the Rain 叢林景觀咖啡廳划船",d:"知名叢林景觀咖啡廳，體驗划船之旅",place:"After the Rain Coffee & Gallery"},
+ {id:"m7",opt:["JODD FAIRS Ratchada", "17:00 散團後可逛手作飾品、吃烤雞。若在 MRT Phra Ram 9 下車，搭藍線一站到 Thailand Cultural Centre，再步行約 2 分鐘到 129 Ratchadaphisek Rd。若導遊直接送現址，可下車就逛。每日 17:00–翌日 01:00。", "JODD FAIRS Ratchada 129 Ratchadaphisek Road", "https://www.thailandtravel.or.jp/jodd-fairs/"],t:"17:00",tag:"sight",title:"17 點散團・依憑證確認下車點",d:"KKday 截圖寫「查德夜市（MRT 拉瑪 9 站）」，僅標到站區。泰國觀光局確認 Rama 9 舊場已於 2025 年 6 月底關閉。出發前向團方確認實際下車點。",place:"Phra Ram 9 MRT Bangkok"},
+ {id:"m8",t:"20:30",tag:"taxi",title:"回飯店",d:"建議叫車（約 30–40 分，待確認）；或 MRT 從夜市搭 MRT 到 Sukhumvit，再轉 BTS Asok 到 Phrom Phong，再叫車／步行。路線與轉乘請用 Google Maps 確認",from:"JODD FAIRS Ratchada",to:HOTEL}]},
+{date:"2026-12-15",l:"12/15",wk:"二",city:"曼谷",title:"購物＋四面佛＋夜景",en:"SHOPPING & SKY BAR",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車到 BTS Phrom Phong（約 5 分），BTS 到 Siam 約 15–20 分"},{n:"暹羅廣場",opt:["LOFT 生活選物", "Loft Siam Discovery"],ll:SIAM,q:"Siam Square Bangkok",by:"BTS 或叫車（約 10 分，待確認）"},{n:"四面佛",ll:ERA,q:"Erawan Shrine Bangkok",by:"步行，很近"},{n:"Big C Ratchadamri",ll:BIGC,q:"Big C Extra Ratchadamri Bangkok",by:"步行（約 5–10 分，待確認）"},{n:"Central World／Red Sky",ll:CW,q:"Red Sky Bar Centara Grand at CentralWorld",by:"叫車約 25–35 分"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+ ev:[
+ {id:"e1",t:"08:00",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認。平常日白天不回飯店，行李包帶齊再出門",place:HOTEL},
+ {id:"e2",t:"10:30",tag:"taxi",title:"前往暹羅廣場",d:"叫車到 BTS Phrom Phong（約 5 分），搭 BTS 到 Siam 站（約 15–20 分）",from:HOTEL,to:"Siam Square Bangkok"},
+ {id:"e3",opt:["LOFT 生活選物", "從 Siam Square One 西側經 Siam Center 連通走道，到 Siam Discovery 二樓約 8–12 分鐘。可挑文具、設計雜貨，再經空橋往四面佛。商場每日 10:00–22:00，店家未另列公休。", "Loft Siam Discovery", "https://www.siamdiscovery.co.th/en/getting-here"],t:"11:00",tag:"sight",title:"暹羅廣場",d:"逛街；午餐就近在商場內解決",place:"Siam Square Bangkok",must:1},
+ {id:"e4",t:"14:30",tag:"sight",title:"四面佛（艾拉萬神壇）",d:"BTS Chit Lom 站旁；免費；約 06:00–23:00（各來源不一，待確認）",place:"Erawan Shrine Bangkok",must:1},
+ {id:"e5",t:"15:30",tag:"sight",title:"Big C Ratchadamri",d:"買伴手禮、零食藥妝；營業時間待確認",place:"Big C Extra Ratchadamri Bangkok",must:1},
+ {id:"e6",t:"17:30",tag:"sight",title:"Central World ・ Red Sky Bar",d:"Centara Grand 56 樓，約 16:00–01:00（待確認）；smart casual，不可穿短褲、拖鞋、背心；用餐建議訂位。晚餐可在 Central World 或 Red Sky Bar",place:"Red Sky Bar Centara Grand at CentralWorld",must:1},
+ {id:"e7",t:"21:30",tag:"taxi",title:"回飯店、打包行李",d:"明天早上要去機場；回 Sukhumvit 24 建議叫車",from:"Centara Grand at CentralWorld Bangkok",to:HOTEL}]},
+{date:"2026-12-16",l:"12/16",wk:"三",city:"曼谷",title:"返程",en:"DEPARTURE",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車 45–60 分，或機場快線＋BTS 50–65 分"},{n:"素萬那普機場",ll:AIR,q:AIRP}],
+ ev:[
+ {id:"z1",t:"07:00",tag:"hotel",title:"退房",d:"退房時間 07:00–12:00，建議早出發",place:HOTEL},
+ {id:"z2",t:"08:00",tag:"taxi",title:"前往素萬那普機場",d:"建議 08:00 出發：叫車約 45–60 分鐘，早上尖峰會更久；或機場快線＋BTS 約 50–65 分。國際線約 3 小時前（約 09:10）到機場較穩",from:HOTEL,to:AIRP},
+ {id:"z3",t:"12:10",tag:"fly",title:"曼谷素萬那普 T1 起飛 CZ8076",d:"16:05 抵達深圳寶安 T3",place:AIRP}]}
+];
+let done=new Set(ld("done",[])),custom=ld("custom",[]),act=ld("act",{}),ledger=ld("ledger",[]),photos=ld("photos",[]),cur=0;
+function evs(i){const d=days[i];return d.ev.concat(custom.filter(c=>c.day===i)).sort((a,b)=>{const x=/^\d/.test(a.t)?a.t:"99:99",y=/^\d/.test(b.t)?b.t:"99:99";return x<y?-1:x>y?1:0})}
+const mapOf=e=>e.from?dir(e.from,e.to):maps(e.place||e.title+" Bangkok");
+
+// 頁籤
+function tab(n){$$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n));$$(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+n));document.body.dataset.tab=n;scrollTo(0,0);if(n==="transit")renderTransit()}
+$$("nav.tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("#top").onclick=()=>scrollTo({top:0});
+$$("[data-open]").forEach(b=>b.onclick=()=>{$("#"+b.dataset.open).classList.add("on");if(b.dataset.open==="o-ach")renderAch();if(b.dataset.open==="o-poster")poster()});
+$$(".ov").forEach(o=>o.onclick=e=>{if(e.target===o)o.classList.remove("on")});
+
+// 日期＋行程
+function renderDays(){$("#days").innerHTML=days.map((d,i)=>`<button class="${i===cur?"on":""}" data-i="${i}"><small>DAY ${String(i+1).padStart(2,"0")}</small><b>${d.l}</b><small>${d.city}・週${d.wk}</small></button>`).join("");$$("#days button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderAll()})}
+function renderTL(){const L=evs(cur);$("#tl-h").textContent=days[cur].l+"（週"+days[cur].wk+"）行程";const tl=$("#tl");tl.style.animation="none";tl.offsetHeight;tl.style.animation="";
+ tl.innerHTML=L.length?L.map(e=>`<div class="ev ${done.has(e.id)?"done":""}"><div class="top"><time>${e.t}</time><button class="ok" data-id="${e.id}" aria-label="完成">✓</button></div><span class="tag t-${e.tag}">${TAG[e.tag]}</span>${e.must?'<span class="must">必去</span>':""}<b>${e.title}</b><div class="sub">${e.d||""}</div>${e.opt?`<aside style="border-left:3px solid #24867c;padding:8px 12px;margin-top:10px"><small>順路可選</small><b>${e.opt[0]}</b><p>${e.opt[1]}</p><a href="${maps(e.opt[2])}" target="_blank" rel="noopener">Google Maps ↗</a>　<a href="${e.opt[3]}" target="_blank" rel="noopener">營業資料 ↗</a></aside>`:""}<div class="row"><a class="btn" style="padding:4px 10px;font-size:13px" target="_blank" rel="noopener" href="${mapOf(e)}">📍 地圖 ↗</a>${e.custom?`<button class="btn" style="padding:4px 10px;font-size:13px" data-del="${e.id}">刪除</button>`:""}</div></div>`).join(""):`<div class="ev"><time>整天</time><b>尚未安排</b><div class="sub">用下方「新增行程」，或到「探索」找想去的地方。</div></div>`;
+ $$(".ok").forEach(b=>b.onclick=()=>{const id=b.dataset.id;done.has(id)?done.delete(id):done.add(id);sv("done",[...done]);renderAll()});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{custom=custom.filter(c=>c.id!==b.dataset.del);sv("custom",custom);renderAll()})}
+function renderNext(){const L=evs(cur),n=L.filter(e=>done.has(e.id)).length,nx=L.find(e=>!done.has(e.id));
+ $("#nx-e").textContent="NEXT STOP · 下一站　DAY "+String(cur+1).padStart(2,"0")+" · "+n+"/"+L.length;
+ if(nx){$("#nx-t").textContent=nx.title;$("#nx-d").textContent=nx.t+(nx.d?"・"+nx.d:"");$("#nx-map").href=mapOf(nx);$("#nx-map").style.display=""}
+ else{$("#nx-t").textContent=L.length?"今天都完成了 🎉":"這天還沒有安排";$("#nx-d").textContent="";$("#nx-map").style.display="none"}}
+function renderHero(){const d=days[cur];$("#h-chip").textContent="BANGKOK · DAY "+String(cur+1).padStart(2,"0");$("#h-en").textContent=d.en;$("#h-title").textContent=d.title;$("#h-date").textContent=d.date.replace(/-/g,".")+"（週"+d.wk+"）"}
+function renderTransit(){const L=evs(cur),mv=L.filter(e=>e.tag==="taxi"||e.tag==="fly"||e.from);$("#tr-day").textContent=days[cur].l+"（週"+days[cur].wk+"）";
+ const nx=mv.find(e=>!done.has(e.id))||mv[0];if(nx){$("#tm-t").textContent=nx.title;$("#tm-d").textContent=nx.t+"・預排";$("#tm-map").href=mapOf(nx)}else{$("#tm-t").textContent="這天沒有預排的移動";$("#tm-d").textContent="";$("#tm-map").removeAttribute("href")}
+ $("#moves").innerHTML=mv.length?mv.map(e=>`<div class="card"><span class="tag t-${e.tag}">${TAG[e.tag]}</span><b>${e.title}</b><div class="sub">${e.t}・${e.d||""}</div><div class="row"><a class="btn" target="_blank" rel="noopener" href="${mapOf(e)}">查看路線 ↗</a></div></div>`).join(""):`<div class="card sub">這天沒有交通項目。到「今天」新增行程並選「交通」。</div>`}
+
+// 每日路線圖
+const gdir=d=>{const R=d.route,pt=x=>x.ll?x.ll[0]+","+x.ll[1]:x.q,o=encodeURIComponent(pt(R[0])),de=encodeURIComponent(pt(R[R.length-1])),w=R.slice(1,-1).flatMap(p=>p.opt?[pt(p),p.opt[1]]:[pt(p)]).map(encodeURIComponent).join("%7C");return "https://www.google.com/maps/dir/?api=1&origin="+o+"&destination="+de+(w?"&waypoints="+w:"")+"&travelmode=driving"};
+function rmSvg(d){const R=d.route.flatMap(p=>p.opt?[{...p,by:"順路可選，見時間軸步行指引"},{n:"↳ "+p.opt[0],by:p.by}]:[p]),n=R.length,W=360,gap=74,Hh=gap*(n-1)+56;let o=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${d.l} 路線圖">`;
+ R.forEach((p,i)=>{const y=28+i*gap;if(i<n-1){o+=`<line x1="30" y1="${y+16}" x2="30" y2="${y+gap-16}" stroke="var(--hd2)" stroke-width="3" stroke-dasharray="6 6"/><text x="48" y="${y+gap/2+4}" font-size="12" fill="var(--ink)" opacity=".75">${p.by||""}</text>`}
+  const home=/飯店/.test(p.n);o+=`<circle cx="30" cy="${y}" r="15" fill="${home?"var(--hd)":"var(--card)"}" stroke="var(--hd)" stroke-width="3"/><text x="30" y="${y+5}" text-anchor="middle" font-size="14" fill="${home?"#fff":"var(--hd)"}" font-weight="bold">${i+1}</text><text x="54" y="${y+5}" font-size="16" fill="var(--ink)" font-weight="bold">${p.n}</text>`});
+ return o+"</svg>"}
+let rmMap=null,rmLayer=null,rmLoading=false;
+function rmLeaflet(){const d=days[cur],pts=d.route.filter(p=>p.ll);if(!window.L||!pts.length)return;const el=$("#rm-map");el.style.display="block";
+ if(!rmMap){rmMap=L.map(el,{scrollWheelZoom:false});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(rmMap)}
+ if(rmLayer)rmLayer.remove();rmLayer=L.layerGroup().addTo(rmMap);
+ L.polyline(pts.map(p=>p.ll),{color:getComputedStyle(document.body).getPropertyValue("--hd").trim()||"#9c3b22",weight:4,dashArray:"8 8"}).addTo(rmLayer);
+ d.route.forEach((p,i)=>{if(p.ll)L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="rmk">${i+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip(p.n).addTo(rmLayer)});
+ const fit=()=>{rmMap.invalidateSize();rmMap.fitBounds(pts.map(p=>p.ll),{padding:[24,24],animate:false})};setTimeout(fit,50);setTimeout(fit,500)}
+function loadLeaflet(){if(window.L){rmLeaflet();return}if(rmLoading||!navigator.onLine)return;rmLoading=true;
+ const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);
+ const j=document.createElement("script");j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";j.onload=()=>{rmLoading=false;rmLeaflet()};j.onerror=()=>{rmLoading=false};document.head.appendChild(j)}
+function renderRoute(){const d=days[cur];$("#rm-h").textContent=d.l+"（週"+d.wk+"）路線圖";const sv_=$("#rm-svg");sv_.className="";sv_.offsetHeight;sv_.className="rmn";sv_.innerHTML=rmSvg(d);$("#rm-g").href=gdir(d);
+ $("#rm-note").textContent=(cur===0?"第一天：入住放行李後出門，晚上才回飯店。":cur===5?"返程日。":"白天中間不回飯店，只有晚上回去。")+"　步行時間為估算。手機版若省略中途點，可用時間軸上的單站地圖。Google Maps 預設開車路線，要搭捷運請在地圖內切換。"+(cur===3?" 集合點、After the Rain、Jodd Fairs 的座標未查證，所以不在地圖上標點。":"");
+ if(window.L)rmLeaflet();else{$("#rm-map").style.display="none";loadLeaflet()}}
+function renderAll(){renderDays();renderHero();renderNext();renderTL();renderTransit();renderRoute();weather()}
+
+// 新增行程
+$("#a-go").onclick=()=>{const t=$("#a-title").value.trim();if(!t)return;custom.push({id:"c"+Date.now(),day:cur,custom:1,t:$("#a-t").value||"待排",tag:$("#a-tag").value,title:t,d:$("#a-place").value,place:$("#a-place").value||t+" Bangkok",must:$("#a-must").checked});sv("custom",custom);$("#a-title").value=$("#a-place").value="";$("#a-must").checked=false;renderAll()};
+
+// 提醒輪播
+const tips=[["交通","12/16 班機 12:10 起飛，退房日請早點出發（07:00 起可退房）。"],["提醒","曼谷午後常有雷陣雨，包包放一把折傘。"],["提醒","11:10 抵達、14:00 才能入住；要不要先寄放行李，請向飯店確認。"],["交通","叫計程車請司機跳錶，或先用叫車 App 看價格。"],["提醒","大皇宮、臥佛寺要遮肩膀與膝蓋；Red Sky Bar 不可穿短褲拖鞋。"],["提醒","12/11 晚上 20:45 曼谷大橋煙火；暹羅博物館週一休館，排在 12/13（日）。"],["提醒","12/14（一）整天是 KKday 美功＆水上市場一日遊，出發前確認憑證與集合時間。"]];let ti=0;
+function tick2(){const t=tips[ti%tips.length];$("#tk-b").textContent=t[0];$("#tk-t").textContent=t[1];$("#tk-c").textContent=(ti%tips.length+1)+" / "+tips.length}
+$("#ticker").onclick=()=>{ti++;tick2()};tick2();setInterval(()=>{ti++;tick2()},6000);
+
+// 時鐘、倒數、網路
+function clk(){const f=z=>new Date().toLocaleTimeString("zh-TW",{timeZone:z,hour:"2-digit",minute:"2-digit",hour12:false});$("#btime").textContent=f("Asia/Bangkok");$("#stime").textContent=f("Asia/Shanghai");
+ const T=new Date("2026-12-11T09:00:00+08:00"),s=Math.floor((T-Date.now())/1000);if(s<=0){$("#cd").textContent=$("#ch").textContent=$("#cm").textContent=0;$("#cd-note").textContent="已經出發 ✈️";return}
+ $("#cd").textContent=Math.floor(s/86400);$("#ch").textContent=Math.floor(s%86400/3600);$("#cm").textContent=Math.floor(s%3600/60)}
+clk();setInterval(clk,20000);
+function net(){const n=$("#net");n.className="pill "+(navigator.onLine?"on":"off");n.textContent=navigator.onLine?"已連線":"離線中"}
+addEventListener("online",net);addEventListener("offline",net);net();
+
+// 天氣（Open-Meteo，免金鑰；出發前 16 天才有預報）
+let wxData=null;
+function weather(){if(wxData===null){wxData=false;fetch("https://api.open-meteo.com/v1/forecast?latitude=13.7563&longitude=100.5018&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=16").then(r=>r.json()).then(j=>{wxData=j;weather()}).catch(()=>{})}
+ if(!wxData){$("#wx-now").textContent="天氣暫時讀不到（需要網路）。";return}
+ $("#wx-now").textContent="曼谷現在 "+Math.round(wxData.current.temperature_2m)+"°C";
+ const D=wxData.daily,idx=days.map(d=>D.time.indexOf(d.date));
+ $("#wx-days").innerHTML=idx.some(i=>i>=0)?days.map((d,k)=>idx[k]>=0?`<div>${d.l}<br>${Math.round(D.temperature_2m_min[idx[k]])}–${Math.round(D.temperature_2m_max[idx[k]])}°<br>☔${D.precipitation_probability_max[idx[k]]}%</div>`:"").join(""):`<div style="border:0;background:none">預報在出發前 16 天內才會顯示</div>`}
+
+// 美食／景點
+const food=[["🍜","泰式料理","Thai restaurant"],["🍢","街頭小吃","street food"],["🥭","甜點","mango sticky rice dessert"],["☕","咖啡","cafe"],["🦐","海鮮","seafood restaurant"],["🍻","酒吧","bar rooftop"],["💆","按摩","Thai massage"],["🛍️","伴手禮","souvenir shop"]];
+$("#food").innerHTML=food.map((f,i)=>`<a class="tile" data-f="1" target="_blank" rel="noopener" href="${maps(f[2]+" near "+HOTEL)}"><i>${f[0]}</i><b>${f[1]}</b><span>搜尋飯店附近 ↗</span></a>`).join("");
+const pl=[["🛕","寺廟","temple Bangkok"],["🏬","購物中心","shopping mall Bangkok"],["🛶","河岸／水上市場","Chao Phraya riverside Bangkok"],["🌳","公園","park Bangkok"],["🌃","夜市","night market Bangkok"],["🖼️","博物館","museum Bangkok"]];
+$("#places").innerHTML=pl.map(f=>`<a class="tile" target="_blank" rel="noopener" href="${maps(f[2])}"><i>${f[0]}</i><b>${f[1]}</b><span>搜尋曼谷 ↗</span></a>`).join("");
+$$("#food a").forEach(a=>a.addEventListener("click",()=>{act.food=1;sv("act",act)}));
+$(".tile[href]");document.addEventListener("click",e=>{if(e.target.closest("#moves a,#tm-map,#nx-map"))act.route=1,sv("act",act)});
+
+// 泰語卡
+const ph=[["請帶我去這個地址","กรุณาพาไปที่อยู่นี้"],["請開跳錶","กรุณาเปิดมิเตอร์"],["多少錢？","เท่าไหร่"],["太貴了","แพงไป"],["不要辣","ไม่เผ็ด"],["不要香菜","ไม่ใส่ผักชี"],["洗手間在哪裡？","ห้องน้ำอยู่ที่ไหน"],["謝謝","ขอบคุณครับ／ค่ะ"],["請幫幫我","ช่วยด้วย"],["請幫我叫警察","กรุณาเรียกตำรวจ"]];
+$("#phrases").innerHTML=ph.map((p,i)=>`<div class="phrase"><div>${p[0]}<div class="thai">${p[1]}</div></div><button class="btn" data-copy="${p[1]}">複製</button></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()});act.copy=(act.copy||0)+1;sv("act",act);const o=b.textContent;b.textContent="已複製";setTimeout(()=>b.textContent=o,1200)});
+
+// 帳本
+$("#l-r").value=ld("rate",0.21);$("#l-r").onchange=()=>{sv("rate",+$("#l-r").value);rLedger()};
+function rLedger(){const r=+$("#l-r").value||0,s=ledger.reduce((a,b)=>a+b.a,0);$("#l-sum").textContent=s.toLocaleString();$("#l-cny").textContent=(s*r).toFixed(0);$("#l-list").innerHTML=ledger.map((x,i)=>`<li><span>${x.n}</span><span>${x.a.toLocaleString()} THB ≈ ${(x.a*r).toFixed(0)} CNY <button class="btn" style="padding:0 8px" data-ld="${i}">×</button></span></li>`).join("");$$("[data-ld]").forEach(b=>b.onclick=()=>{ledger.splice(+b.dataset.ld,1);sv("ledger",ledger);rLedger()})}
+$("#l-go").onclick=()=>{const a=parseFloat($("#l-a").value);if(!a)return;ledger.push({n:$("#l-n").value||"支出",a});sv("ledger",ledger);$("#l-n").value=$("#l-a").value="";rLedger()};rLedger();
+
+// 照片
+function rPhoto(){$("#p-list").innerHTML=photos.map((p,i)=>`<figure><img src="${p.s}" alt=""><figcaption>${p.c||""} <button class="btn" style="padding:0 8px" data-pd="${i}">×</button></figcaption></figure>`).join("");$$("[data-pd]").forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.pd,1);sv("photos",photos);rPhoto()})}
+$("#p-f").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=600/Math.max(im.width,im.height,600),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);photos.push({s:c.toDataURL("image/jpeg",.6),c:$("#p-cap").value});sv("photos",photos);$("#p-cap").value="";e.target.value="";rPhoto()};im.src=URL.createObjectURL(f)};rPhoto();
+
+// 清單
+$$("ul.chk").forEach(ul=>{const k="chk-"+ul.dataset.key,st=ld(k,{});ul.innerHTML=ul.dataset.items.split("|").map((t,i)=>`<li><input type="checkbox" ${st[i]?"checked":""}><span>${t}</span></li>`).join("");ul.querySelectorAll("input").forEach((c,i)=>c.onchange=()=>{st[i]=c.checked;sv(k,st)})});
+const cnt=key=>Object.values(ld("chk-"+key,{})).filter(Boolean).length;
+
+// 成就
+function ach(){const dn=done.size;return[["🎫","出發準備","出發前清單完成 3 項",cnt("before")>=3],["🧳","打包達人","行李清單完成 5 項",cnt("pack")>=5],["🍜","美食探險家","點過一次美食雷達",!!act.food],["🗺️","路線規劃師","開啟一次交通路線",!!act.route],["💰","小管家","記 3 筆帳",ledger.length>=3],["📷","回憶收藏家","加 1 張照片",photos.length>=1],["🗣️","泰語新手","複製 1 句泰語",(act.copy||0)>=1],["✅","行程達人","完成 5 個行程",dn>=5]]}
+function renderAch(){const a=ach();$("#badges").innerHTML=a.map(x=>`<div class="bd ${x[3]?"on":""}" title="${x[2]}"><i>${x[0]}</i>${x[1]}<br><span style="opacity:.7">${x[2]}</span></div>`).join("");$("#ach-sub").textContent="已解鎖 "+a.filter(x=>x[3]).length+" / 8"}
+renderAch();
+
+// 海報
+function poster(){const c=$("#cv"),x=c.getContext("2d"),F='"Huninn","PingFang TC",sans-serif';
+ x.fillStyle="#fdf3e1";x.fillRect(0,0,1080,1350);x.strokeStyle="#9c3b22";x.lineWidth=14;x.strokeRect(30,30,1020,1290);
+ x.fillStyle="#2b2150";x.fillRect(60,60,960,520);const g=x.createLinearGradient(0,60,0,580);g.addColorStop(0,"#2b2150");g.addColorStop(.6,"#9a4a7a");g.addColorStop(1,"#f2a35e");x.fillStyle=g;x.fillRect(60,60,960,520);
+ x.fillStyle="#ffe9a8";x.beginPath();x.arc(820,200,60,0,7);x.fill();
+ x.fillStyle="#f9d98a";x.strokeStyle="#6b3a2a";x.lineWidth=6;[[400,520,280,100],[440,420,200,100],[480,340,120,80]].forEach(r=>{x.fillRect(r[0],r[1]-r[3]+60,r[2],r[3]);x.strokeRect(r[0],r[1]-r[3]+60,r[2],r[3])});
+ x.beginPath();x.moveTo(500,320);x.quadraticCurveTo(540,120,580,320);x.fill();x.stroke();
+ x.fillStyle="#3d6f93";x.fillRect(60,520,960,60);
+ x.fillStyle="#3b2a22";x.textAlign="center";x.font="bold 96px "+F;x.fillText("曼谷六日帳",540,720);
+ x.font="42px "+F;x.fillText("BANGKOK  ·  2026.12.11 — 12.16",540,790);
+ const a=ach(),sum=ledger.reduce((p,q)=>p+q.a,0);
+ x.font="46px "+F;x.fillText("完成行程 "+done.size+" 項　記帳 "+sum.toLocaleString()+" THB",540,920);x.fillText("解鎖徽章 "+a.filter(z=>z[3]).length+" / 8　照片 "+photos.length+" 張",540,990);
+ x.font="60px "+F;x.fillText(a.filter(z=>z[3]).map(z=>z[0]).join(" ")||"🐘",540,1110);
+ x.font="34px "+F;x.fillStyle="#9c3b22";x.fillText("深圳 ⇄ 曼谷　CZ8075 / CZ8076",540,1240)}
+$("#po-dl").onclick=()=>{const a=document.createElement("a");a.download="bangkok-2026-12.png";a.href=$("#cv").toDataURL("image/png");a.click()};
+
+// 預設選今天（旅途期間）
+const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Bangkok"}),ix=days.findIndex(d=>d.date===today);if(ix>=0)cur=ix;
+renderAll();
+</script>
+</body>
+</html>
