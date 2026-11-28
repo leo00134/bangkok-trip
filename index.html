@@ -172,7 +172,7 @@ nav.tabs button.on{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--hd2);a
 <div class="card" id="rm-card">
 <div id="rm-map" style="height:260px;border-radius:18px;margin-bottom:10px;display:none"></div>
 <div id="rm-svg"></div>
-<div class="row"><a class="btn main" id="rm-g" target="_blank" rel="noopener">在 Google Maps 開啟含選逛點的路線 ↗</a></div>
+<div class="row"><a class="btn main" id="rm-g" target="_blank" rel="noopener">在 Google Maps 開啟當天路線 ↗</a></div>
 <p class="sub" id="rm-note" style="margin-top:8px"></p>
 </div>
 
@@ -216,7 +216,8 @@ nav.tabs button.on{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--hd2);a
 <div id="moves"></div>
 <div class="card"><h3>交通小提醒</h3><ul class="sub" style="padding-left:18px;opacity:1;font-size:14px">
 <li>叫計程車請司機「跳錶」，或用 Grab 等叫車 App 先看價格。</li>
-<li>曼谷尖峰時段塞車嚴重，退房日（12/16）去機場請預留充裕時間。</li>
+<li>曼谷尖峰時段塞車嚴重，退房日（12/16）9:00 叫車，建議前一晚先預約。</li>
+<li>皇家火化大典 12/15–19，彩排 12/12：大皇宮、王家田廣場周邊可能封路。</li>
 <li>捷運／地鐵路線以 Google Maps 為準。</li></ul></div>
 </main>
 
@@ -265,13 +266,13 @@ nav.tabs button.on{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--hd2);a
 <div class="frm"><input type="text" class="full" id="p-cap" placeholder="這張照片的筆記（選填）"><input type="file" class="full" id="p-f" accept="image/*"></div><div class="photos" id="p-list"></div></div></div>
 <div class="ov" id="o-ach"><div class="sheet"><h3>冒險成就</h3><div class="badges" id="badges"></div></div></div>
 <div class="ov" id="o-poster"><div class="sheet"><h3>紀念海報</h3><canvas id="cv" width="1080" height="1350" style="width:100%;border-radius:16px;border:2px solid var(--line)"></canvas><div class="row"><button class="btn main" id="po-dl">下載 PNG</button></div></div></div>
-<div class="ov" id="o-lists"><div class="sheet"><h3>待辦</h3><ul class="chk" data-key="todo" data-items="確認機場到飯店的交通方式|決定每天想去的景點|預訂想去的餐廳／活動|換好泰銖或確認刷卡方式|確認 KKday 12/14 憑證與集合時間（09:00 Adagio Bangkok）|確認人妖秀（12/13）訂位與泰拳（12/12）票"></ul>
+<div class="ov" id="o-lists"><div class="sheet"><h3>待辦</h3><ul class="chk" data-key="todo2" data-items="確認淘寶跟團（12/11 大皇宮）集合時間地點|確認 KK Day 人妖秀（12/11 21:00）憑證|準備 600 美金（12/11 SuperRich 換匯）|泰拳（12/12）票|NAGIYA（12/13）訂室外座位|確認 12/14 一日遊憑證（09:00 Adagio Bangkok）|預約 12/16 9:00 去機場的車"></ul>
 <h3 style="margin-top:14px">出發前清單</h3><ul class="chk" data-key="before" data-items="護照效期與入境規定確認|依規定備妥入境所需資料|航班線上值機、確認登機口|手機網路（eSIM／漫遊）設定好|信用卡國外刷卡額度與通知|訂房確認信與機票截圖存手機"></ul>
 <h3 style="margin-top:14px">行李清單</h3><ul class="chk" data-key="pack" data-items="護照、機票、訂房確認|手機、充電器、行動電源|萬用轉接頭|夏季輕便衣物、薄外套（室內冷氣強）|防曬、雨具、舒適步行鞋|個人藥品與盥洗用品"></ul></div></div>
 <div class="ov" id="o-offline"><div class="sheet"><h3>離線資訊卡</h3><p class="sub">沒網路時用：請先截圖存進相簿。</p>
 <p><b>CZ8075</b> 12/11 09:00 深圳 T3 → 11:10 曼谷 T1<br><b>CZ8076</b> 12/16 12:10 曼谷 T1 → 16:05 深圳 T3</p>
 <p style="margin-top:8px"><b>曼谷戴維斯酒店（Davis Bangkok）</b><br>88 Sukhumvit 24, Klongtoey, Bangkok 10110<br>+66 2 260 8000<br>入住 12/11 14:00 後・退房 12/16 12:00 前</p>
-<p style="margin-top:8px"><b>12/14（一）KKday 一日遊</b>：09:00 集合（Adagio Bangkok 大廳，BTS Phrom Phong 附近，待確認，以 KKday 憑證為準）</p>
+<p style="margin-top:8px"><b>12/14（一）美功鐵路一日遊</b>：09:00 Adagio Bangkok 飯店大廳集合<br><b>12/16（三）</b>：09:00 叫車去機場</p>
 <p style="margin-top:8px">機票訂單：1128152616328715<br>旅遊警察 1155・報警 191・救護 1669</p></div></div>
 <div class="ov" id="o-sos"><div class="sheet"><h3 style="color:#c0392b">旅行 SOS</h3>
 <p><b>緊急電話（泰國）</b></p>
@@ -279,7 +280,7 @@ nav.tabs button.on{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--hd2);a
 <p style="margin-top:14px"><b>飯店</b><br>Davis Bangkok（曼谷戴維斯酒店）<br>88 Sukhumvit 24, Klongtoey, Bangkok 10110</p>
 <div class="row"><a class="btn main" href="tel:+6622608000">📞 +66 2 260 8000</a><button class="btn" data-copy="Davis Bangkok, 88 Sukhumvit 24, Klongtoey, Bangkok 10110">複製英文地址</button></div>
 <p style="margin-top:14px" class="sub">航班 CZ8075／CZ8076・南方航空訂單 1128152616328715。護照與信用卡掛失電話請另外存手機。</p></div></div>
-<div class="ov" id="o-flightnote"><div class="sheet"><h3>航班提醒</h3><p>去程 CZ8075：12/11 09:00 深圳寶安 T3 起飛，建議 06:30 前到機場。</p><p style="margin-top:8px">回程 CZ8076：12/16 12:10 曼谷素萬那普 T1 起飛，飯店退房 07:00 起，建議 09:00 前抵達機場。</p><p class="sub" style="margin-top:8px">以上抵達時間是建議值，請依航空公司通知調整。</p></div></div>
+<div class="ov" id="o-flightnote"><div class="sheet"><h3>航班提醒</h3><p>去程 CZ8075：12/11 09:00 深圳寶安 T3 起飛，建議 06:30 前到機場。</p><p style="margin-top:8px">回程 CZ8076：12/16 12:10 曼谷素萬那普 T1 起飛，飯店退房 07:00 起，行程排 09:00 叫車去機場。</p><p class="sub" style="margin-top:8px">時間請依航空公司通知調整。</p></div></div>
 <div class="ov" id="o-install"><div class="sheet"><h3>安裝成 App</h3><p>iPhone：用 Safari 開啟 → 分享 → 加入主畫面。<br>Android：Chrome 選單 → 加到主畫面。</p><p class="sub" style="margin-top:8px">這份頁面是在 Codync 裡的 Artifact；要放到主畫面，需要先匯出成一般網址。需要的話跟我說。</p></div></div>
 
 <script>
@@ -291,78 +292,60 @@ const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURICompon
 const dir=(a,b)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b);
 const AIRP="Suvarnabhumi Airport, Bangkok";
 const TAG={fly:"飛機",taxi:"交通",hotel:"住宿",walk:"步行",food:"美食",sight:"景點"};
-const H=[13.7219,100.5663],T21=[13.7379,100.5593],TNM=[13.7665,100.5695],CHA=[13.8003,100.5511],RAJ=[13.7610,100.5088],GP=[13.7494,100.4919],WP=[13.7463,100.4927],WA=[13.7439,100.4885],ASI=[13.7042,100.5027],SIAM=[13.7446,100.5331],ERA=[13.7443,100.5404],BIGC=[13.7470,100.5408],CW=[13.7466,100.5390],AIR=[13.6819,100.7486],MAE=[13.4077,100.0009],DAM=[13.5198,99.9594],AMP=[13.4249,99.9555];
-const KK="https://www.kkday.com/zh-tw/product/1708-bangkok-tour-damnoen-saduak-floating-market-maeklong-railway-market-amphawa-firefly-watching-thailand";
+const H=[13.7219,100.5663],T21=[13.7379,100.5593],TNM=[13.7669,100.5687],CHA=[13.8003,100.5511],RAJ=[13.7610,100.5088],GP=[13.7494,100.4919],WP=[13.7463,100.4927],WA=[13.7439,100.4885],ASI=[13.7042,100.5027],CAL=[13.7040,100.5036],ERA=[13.7443,100.5404],BIGC=[13.7470,100.5408],CW=[13.7466,100.5391],AIR=[13.6819,100.7486],MAE=[13.4077,100.0009],GM=[13.7539,100.5067],LUM=[13.7306,100.5415],MS=[13.7440,100.4939],NAG=[13.7410,100.4955],MEM=[13.7393,100.4976],ADA=[13.7311,100.5703],JODD=[13.7682,100.5709],JT=[13.7492,100.5283],PT=[13.7441,100.5330];
 const days=[
-{date:"2026-12-11",l:"12/11",wk:"五",city:"曼谷",title:"抵達＋Terminal 21＋曼谷大橋煙火",en:"ARRIVAL & FIREWORKS",
- route:[{n:"素萬那普機場",ll:AIR,q:AIRP,by:"叫車 45–60 分，或機場快線＋BTS 50–65 分"},{n:"飯店 Davis（入住）",ll:H,q:HOTEL,by:"叫車約 10–15 分"},{n:"Terminal 21",opt:["HARNN 香氛", "HARNN Terminal 21 Asok"],ll:T21,q:"Terminal 21 Bangkok",by:"叫車約 50–70 分（傍晚尖峰，待確認）"},{n:"曼谷大橋（Krungthep Bridge）",ll:null,q:"Krungthep Bridge Bangkok",by:"叫車約 40–60 分（夜間，待確認）"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+{date:"2026-12-11",l:"12/11",wk:"五",city:"曼谷",title:"大皇宮＋人妖秀",en:"ARRIVAL, PALACE & CABARET",
+ route:[{n:"素萬那普機場（換匯）",ll:AIR,q:AIRP,by:"叫車約 30–60 分（估）"},{n:"The Davis Bangkok",ll:H,q:HOTEL,e:"a3",by:"叫車約 20–55 分（估）"},{n:"大皇宮＋玉佛寺",ll:GP,q:"Grand Palace Bangkok",e:"a4",by:"叫車約 30–45 分（估）"},{n:"Asiatique 河濱夜市",ll:ASI,q:"Asiatique The Riverfront",e:"a5",by:"園區內步行"},{n:"Calypso Cabaret",ll:CAL,q:"Calypso Cabaret Asiatique",e:"a7",by:"叫車回飯店"},{n:"飯店 Davis",ll:H,q:HOTEL}],
  ev:[
- {id:"a1",t:"09:00",tag:"fly",title:"深圳寶安 T3 起飛 CZ8075",d:"建議 06:30 前抵達機場",place:"Shenzhen Bao'an International Airport T3"},
- {id:"a2",t:"11:10",tag:"fly",title:"抵達曼谷素萬那普 T1",d:"入境、領行李",place:AIRP},
- {id:"a3",t:"12:30",tag:"taxi",title:"前往飯店",d:"方式一：計程車／叫車約 45–60 分鐘、約 ฿500–650（含機場附加費與過路費，各來源不一）；方式二：機場快線 City Line 到 Phaya Thai（約 30 分、฿45）轉 BTS 到 Phrom Phong，全程約 50–65 分、約 ฿80–90，再走或叫車約 15 分到飯店。14:00 前到可先寄放行李（請向飯店確認）",from:AIRP,to:HOTEL,place:HOTEL},
- {id:"a4",t:"14:00",tag:"hotel",title:"飯店入住、放行李",d:"入住時間 14:00–23:30；放好行李就出門，之後只有晚上回飯店",place:HOTEL},
- {id:"a5",opt:["HARNN 香氛", "從 Asok 空橋入口進館，到 M 樓 KIM416 櫃位約 2–5 分鐘。可試聞泰式香氛、挑護手禮物。10:00–22:00，商場每日開放，櫃位未另列公休。", "HARNN Terminal 21 Asok", "https://www.terminal21.co.th/asok/shop/detail/en/1112/harnn"],t:"16:00",tag:"sight",title:"Terminal 21 逛街・Pier 21 美食街",d:"從飯店叫車約 10–15 分鐘；商場每日 10:00–22:00。16:00–17:30 逛街，Pier 21 美食街可先吃點東西",place:"Terminal 21 Bangkok",must:1},
-{id:"a6",t:"17:45",tag:"taxi",title:"前往曼谷大橋河岸",d:"從 Terminal 21 叫車過去，傍晚尖峰預留 50–70 分鐘；20:45 前一小時抵達較保險。觀賞點未查到官方公告，到時用 Google Maps 找橋邊河岸",from:"Terminal 21 Bangkok",to:"Krungthep Bridge Bangkok"},
-{id:"a7",t:"19:30",tag:"food",title:"河岸晚餐・等煙火",d:"在橋附近找地方用餐、佔位。最佳觀賞點、人潮與管制「待確認」；同晚 Rama III 橋 20:30–21:00 全橋封閉，叫車請避開該橋",place:"Krungthep Bridge Bangkok"},
-{id:"a8",t:"20:45",tag:"sight",title:"曼谷大橋煙火（Vijit Chao Phraya 2026）",d:"依泰國觀光局公布，曼谷大橋（Krungthep Bridge）12/4 與 12/11 各一場、20:45；同晚拉瑪八世橋、紀念橋也有煙火。免費，活動可能因天候調整，出發前再確認",place:"Krungthep Bridge Bangkok",must:1},
-{id:"a9",t:"21:30",tag:"taxi",title:"回飯店",d:"叫車約 40–60 分鐘（散場人潮多，先叫車或先走遠一點再叫）；夜深 BTS 可能已停駛",from:"Krungthep Bridge Bangkok",to:HOTEL}]},
-{date:"2026-12-12",l:"12/12",wk:"六",city:"曼谷",title:"市集＋泰拳＋火車夜市",en:"MARKET, MUAY THAI & NIGHT MARKET",
- route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 40 分（或 BTS 約 30 分）"},{n:"洽圖洽週末市集",opt:["JJ Mall", "JJ Mall Chatuchak"],ll:CHA,q:"Chatuchak Weekend Market",by:"叫車約 30–40 分（傍晚尖峰更久）"},{n:"拉差丹能泰拳場",ll:RAJ,q:"Rajadamnern Stadium Bangkok",by:"叫車"},{n:"拉差達火車頭夜市",ll:TNM,q:"Esplanade Ratchada Bangkok",by:"叫車約 20–30 分（待確認）"},{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 30–40 分"}],
+ {id:"a1",t:"09:00–11:10",tag:"fly",title:"✈️ 南方航空 CZ8075 深圳飛曼谷",d:"深圳寶安 T3 → 曼谷素萬那普 T1",place:AIRP},
+ {id:"a2",t:"",tag:"walk",title:"💰 SuperRich 換匯 600美金",d:"領完行李到 B 層。B 層在機場快線旁，櫃台品牌不只一家；查到 SuperRich Thailand 機場櫃台 06:00–23:00",place:"SuperRich Suvarnabhumi Airport B Floor"},
+ {id:"a3",t:"",tag:"hotel",title:"🏨 The Davis Bangkok",d:"88 Sukhumvit 24。入住時間 14:00 起，早到可詢問寄放行李",place:HOTEL},
+ {id:"a4",t:"15:00",tag:"sight",title:"🛕 大皇宮 + 玉佛寺（淘寶跟團）",d:"⚠️ 官網寫售票只到 15:30、園區 16:30 關，請向淘寶賣家確認集合時間地點與是否含票（待確認）。需遮肩膀與膝蓋。12 月中有皇家火化大典，出發前再確認當天有開",place:"Grand Palace Bangkok"},
+ {id:"a5",t:"18:00",tag:"sight",title:"🛍️ Asiatique 河濱夜市",d:"晚餐、逛街",place:"Asiatique The Riverfront"},
+ {id:"a6",t:"",tag:"food",title:"🥤 Chatramue 手標泰奶",d:"查到在 Asiatique 3 號倉庫（Warehouse 3），現場確認",place:"ChaTraMue Asiatique The Riverfront"},
+ {id:"a7",t:"21:00",tag:"sight",title:"🎭 Calypso Cabaret 人妖秀(KK Day)",d:"在 Asiatique 園區內（3 號倉庫）。網路場次寫法不一（19:45／21:00 或 19:15／21:00），以 KK Day 憑證為準；建議提早 15 分鐘到",place:"Calypso Cabaret Asiatique"}]},
+{date:"2026-12-12",l:"12/12",wk:"六",city:"曼谷",title:"市集寺廟看泰拳",en:"MARKET, GOLDEN MOUNT & MUAY THAI",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 30–45 分，或搭 BTS（估）"},{n:"洽圖洽週末市集",ll:CHA,q:"Chatuchak Weekend Market",e:"b2",by:"叫車約 30–50 分（估）"},{n:"金山寺",ll:GM,q:"Wat Saket Golden Mount",e:"b3",by:"步行約 15–18 分"},{n:"Rajadamnern 泰拳",ll:RAJ,q:"Rajadamnern Stadium Bangkok",e:"b4",by:"叫車約 20–35 分（估，選擇性）"},{n:"拉差達火車夜市（可不去）",ll:TNM,q:"Train Night Market Ratchada",e:"b5",by:"叫車回飯店"},{n:"飯店 Davis",ll:H,q:HOTEL}],
  ev:[
- {id:"b1",t:"07:30",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認（Booking 確認頁未顯示）",place:HOTEL},
- {id:"b2",t:"08:30",tag:"taxi",title:"前往洽圖洽市集",d:"叫車約 40 分鐘（塞車更久）；或走／叫車到 BTS Phrom Phong，搭 BTS 約 30 分到 Mo Chit 站",from:HOTEL,to:"Chatuchak Weekend Market"},
- {id:"b3",t:"09:30",tag:"sight",title:"洽圖洽週末市集",d:"週六日營業，約 09:00–18:00；早點去避開高溫",place:"Chatuchak Weekend Market",must:1},
- {id:"b4",t:"13:00",tag:"food",title:"午餐（建議）",d:"洽圖洽市集內美食很多，直接在市集吃；今天不回飯店",place:"Chatuchak Weekend Market food"},
- {id:"b5",opt:["JJ Mall", "從市集靠 Kamphaeng Phet 2 路一側步行約 5–10 分鐘，到 588 號室內商場逛家飾、工藝品。每日 10:00–19:00；看完直接從商場叫車去泰拳場。", "JJ Mall Chatuchak", "https://www.youtube.com/watch?v=cTBunFvG26Q"],t:"14:30",tag:"walk",title:"洽圖洽午後自由逛街",d:"在市集附近咖啡店吹冷氣，或逛 JJ Mall／Mo Chit 一帶，避開午後高溫，再前往泰拳場",place:"JJ Mall Chatuchak Bangkok"},
- {id:"b6",t:"16:30",tag:"taxi",title:"前往拉差丹能泰拳場",d:"從市集或 JJ Mall 叫車，預留塞車時間；開門 18:00，可先在附近吃晚餐（建議）",from:"Chatuchak Weekend Market",to:"Rajadamnern Stadium Bangkok"},
- {id:"b7",t:"18:00",tag:"sight",title:"泰拳比賽（Rajadamnern 週六 World Series）",d:"開門約 18:00；賽程與票價待確認，官網 rajadamnern.com/tickets",place:"Rajadamnern Stadium Bangkok",must:1},
-{id:"b8",t:"22:00",tag:"taxi",title:"前往拉差達火車頭夜市",d:"從泰拳場叫車，結束時間待確認；原排 12/11，為了看煙火移到今晚。若太累或夜市沒開，直接回飯店",from:"Rajadamnern Stadium Bangkok",to:"Esplanade Ratchada Bangkok"},
-{id:"b9",t:"22:30",tag:"sight",title:"拉差達火車頭夜市",d:"保留原訂 Esplanade 後方站點。3 月重開後又有停業消息，12 月營業與打烊時間尚未確認；出發前請核實，若未開就回飯店",place:"Esplanade Ratchada Bangkok",must:1},
-{id:"b10",t:"23:45",tag:"taxi",title:"回飯店",d:"叫車約 30–40 分鐘；夜深 BTS 可能已停駛",from:"Esplanade Ratchada Bangkok",to:HOTEL}]},
-{date:"2026-12-13",l:"12/13",wk:"日",city:"曼谷",title:"皇宮寺廟＋暹羅博物館＋河濱夜市",en:"OLD CITY & ASIATIQUE",
- route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車 45–60 分（早上尖峰更久）"},{n:"大皇宮",ll:GP,q:"Grand Palace Bangkok",by:"步行約 10 分"},{n:"臥佛寺",ll:WP,q:"Wat Pho Bangkok",by:"步行約 10–15 分（待確認）"},{n:"暹羅博物館",ll:null,q:"Museum Siam Bangkok",by:"走到 Tha Tien 碼頭搭過河小船（約 5 分）"},{n:"鄭王廟",ll:WA,q:"Wat Arun Bangkok",by:"叫車約 30–40 分，或河船轉接駁船"},{n:"Asiatique 夜市",opt:["Asiatique Sky 摩天輪", "Asiatique Sky Bangkok"],ll:ASI,q:"Asiatique The Riverfront",by:"叫車約 30–40 分"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+ {id:"b1",t:"",tag:"hotel",title:"🏊 飯店游泳池 + 飯店按摩",d:"按摩建議先向飯店預約",place:HOTEL},
+ {id:"b2",t:"11:00",tag:"food",title:"🛍️ 洽圖洽邊逛邊吃",d:"週末市集約 09:00–18:00",place:"Chatuchak Weekend Market"},
+ {id:"b3",t:"16:30",tag:"sight",title:"🛕 金山寺(登高看日落, 走去泰拳15分鐘）",d:"約 07:00–19:00；12 月日落約 17:50（約略）。步行到泰拳場地圖估 15–18 分。⚠️ 當天老城區有皇家儀式彩排，可能封路，叫車請提早",place:"Wat Saket Golden Mount"},
+ {id:"b4",t:"18:30",tag:"sight",title:"🥊 Rajadamnern 泰拳（19:00 開始,禁帶外食 但裡面有賣吃的）",d:"查到約 18:00 開門；實際開打時間以票券為準",place:"Rajadamnern Stadium Bangkok"},
+ {id:"b5",t:"",tag:"sight",title:"🛍️ 拉差達火車夜市(如果累了 就不去了~)",d:"Google 地圖顯示每天 17:00–01:00；但有 2026 年 10 月停業或攤位很少的說法（待確認），出發前再查",place:"Train Night Market Ratchada"}]},
+{date:"2026-12-13",l:"12/13",wk:"日",city:"曼谷",title:"公園寺廟看煙火",en:"PARK, TEMPLES & FIREWORKS",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 15–20 分（估）"},{n:"倫批尼公園",ll:LUM,q:"Lumphini Park Bangkok",e:"c1",by:"MRT 或叫車約 15–20 分（估）"},{n:"Terminal 21 午餐",ll:T21,q:"Terminal 21 Asok",e:"c2",by:"MRT 到 Sanam Chai 約 30 分（估）"},{n:"臥佛寺",ll:WP,q:"Wat Pho Bangkok",e:"c3",by:"步行約 10 分（估）"},{n:"暹羅博物館（可不去）",ll:MS,q:"Museum Siam Bangkok",e:"c4",by:"步行到 Tha Tien 搭過河船（估 15 分）"},{n:"鄭王廟",ll:WA,q:"Wat Arun Bangkok",e:"c5",by:"搭船去晚餐（班次、轉乘待確認）"},{n:"NAGIYA 河邊晚餐",ll:NAG,q:"NAGIYA Yodpiman Riverwalk",e:"c6",by:"紀念大橋就在旁邊"},{n:"紀念大橋煙火",ll:MEM,q:"Memorial Bridge Bangkok",e:"c7",by:"叫車或 MRT 回飯店"},{n:"飯店 Davis",ll:H,q:HOTEL}],
  ev:[
- {id:"c1",t:"07:45",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認",place:HOTEL},
- {id:"c2",t:"08:15",tag:"taxi",title:"前往大皇宮",d:"叫車約 45–60 分鐘（早上尖峰會更久）",from:HOTEL,to:"Grand Palace Bangkok"},
- {id:"c3",t:"09:00",tag:"sight",title:"大皇宮（含玉佛寺）",d:"門票 ฿500；約 08:30–15:30（最後入場 15:30）；需遮肩膀與膝蓋，短褲無袖不能進",place:"Grand Palace Bangkok",must:1},
- {id:"c4",t:"11:30",tag:"sight",title:"臥佛寺",d:"從大皇宮步行約 10 分鐘；門票約 ฿300、約 08:00–18:30（各來源不一，待確認）；同樣要遮肩膝",place:"Wat Pho Bangkok",must:1},
-{id:"c5",t:"12:45",tag:"food",title:"午餐",d:"臥佛寺附近用餐；今天不回飯店",place:"restaurant near Wat Pho Bangkok"},
-{id:"c5b",t:"13:45",tag:"sight",title:"暹羅博物館（Museum Siam）",d:"在 Sanam Chai Rd，從臥佛寺步行約 10–15 分鐘（待確認）；開放週二至日 10:00–18:00，週一休館（12/13 週日有開）；門票多數來源 ฿100，少數寫 ฿300，待確認；室內有冷氣，適合避開午後高溫。預留約 1.5 小時",place:"Museum Siam Bangkok",must:1},
- {id:"c6",t:"16:00",tag:"sight",title:"鄭王廟（看夕陽）",d:"從博物館走到 Tha Tien 碼頭搭過河小船（約 5 分）；門票 ฿200；約 08:00–18:00（最後入場 17:30）；可爬塔看河景；12 月日落約 17:50（待確認），16:00 到可逛約 1.5 小時、拍黃昏光線",place:"Wat Arun Bangkok",must:1},
- {id:"c7",t:"17:30",tag:"taxi",title:"前往河濱夜市 Asiatique",d:"叫車約 30–40 分；或搭河船到 Sathorn（Saphan Taksin）碼頭轉搭免費接駁船（約 16:00–23:30，待確認）",from:"Wat Arun Bangkok",to:"Asiatique The Riverfront"},
- {id:"c8",opt:["Asiatique Sky 摩天輪", "從河岸接駁碼頭沿園區步道約 3–7 分鐘。每日 16:00–24:00，一圈體驗約 20 分鐘。若排隊會趕不上 Calypso 報到，就看完秀再搭。", "Asiatique Sky Bangkok", "https://www.asiatique-sky.com/opening-hours"],t:"18:15",tag:"sight",title:"碼頭夜市 Asiatique The Riverfront",d:"晚餐、逛街、摩天輪；園區每日 11:00–24:00",place:"Asiatique The Riverfront",must:1},
- {id:"c9",t:"19:15",tag:"sight",title:"人妖秀（Calypso Cabaret）",d:"場次各來源不一：2025 年 8 月起約 19:15／21:00 兩場，也有 19:45／21:00 的說法（待確認）；票價約 ฿900–1,800，建議先訂位並確認週日有演",place:"Calypso Cabaret Asiatique",must:1},
- {id:"c10",t:"21:30",tag:"taxi",title:"回飯店",d:"最後一班免費接駁船約 23:00（待確認）；回 Sukhumvit 24 建議叫車，深夜 BTS 可能已停駛",from:"Asiatique The Riverfront",to:HOTEL}]},
-{date:"2026-12-14",l:"12/14",wk:"一",city:"曼谷",title:"美功＆水上市場一日遊",en:"KKDAY DAY TOUR",
- route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"步行或叫車到 Adagio Bangkok（Phrom Phong 附近）"},{n:"集合點 Adagio Bangkok",ll:null,q:"Adagio Bangkok",by:"團體車，約 2 小時（待確認）"},{n:"美功鐵路市場",ll:MAE,q:"Maeklong Railway Market",by:"團體車"},{n:"丹嫩莎朵水上市場",ll:DAM,q:"Damnoen Saduak Floating Market",by:"團體車"},{n:"After the Rain 叢林咖啡廳",ll:null,q:"After the Rain Coffee & Gallery",by:"團體車回曼谷"},{n:"截圖下車區：Rama 9",opt:["JODD FAIRS Ratchada", "JODD FAIRS Ratchada 129 Ratchadaphisek Road"],ll:null,q:"Phra Ram 9 MRT Bangkok",by:"MRT 轉 BTS 或叫車回飯店（約 30–40 分，待確認）"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+ {id:"c1",t:"09:00",tag:"sight",title:"⛲️ 倫批尼公園 看巨蜥 + 踩小黃鴨遊船",d:"遊船費用與時段各來源不一（免費或約 ฿40／30 分），以現場為準",place:"Lumphini Park Bangkok"},
+ {id:"c2",t:"11:00",tag:"food",title:"🍽️ Terminal 21 Asok - Have a deez 午餐",d:"查到相近店名是 4 樓「Have a Zeed」，10:00–22:00（請確認是否同一家）",place:"Have a Zeed Terminal 21 Asok"},
+ {id:"c3",t:"13:00",tag:"sight",title:"🛕 臥佛寺",d:"需遮肩膀與膝蓋。緊鄰大皇宮，火化大典前的管制出發前再確認",place:"Wat Pho Bangkok"},
+ {id:"c4",t:"15:00",tag:"sight",title:"👀 暹羅博物館（時間來不及 可不去）",d:"週二至日 10:00–18:00",place:"Museum Siam Bangkok"},
+ {id:"c5",t:"17:00",tag:"sight",title:"🛕 鄭王廟(17:30 最後入場,搭船去晚餐）",d:"08:00–18:00，門票 ฿200",place:"Wat Arun Bangkok"},
+ {id:"c6",t:"19:30",tag:"food",title:"🍽️ NAGIYA Yodpiman Riverwalk 坐室外河邊等看煙火",d:"2 樓日式居酒屋，Google 地圖顯示週日 17:00–23:00。煙火夜建議先訂室外座位：080-823-7727／LINE @nagiyariverwalk",place:"NAGIYA Yodpiman Riverwalk"},
+ {id:"c7",t:"20:45",tag:"sight",title:"🎆 紀念大橋煙火",d:"Vijit Chao Phraya 2026：紀念大橋週六日 20:45，12/13 是最後一晚；免費，可能因天候或活動調整",place:"Memorial Bridge Bangkok"}]},
+{date:"2026-12-14",l:"12/14",wk:"一",city:"曼谷",title:"美功一日遊",en:"MAEKLONG DAY TOUR",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 10–15 分（估）"},{n:"Adagio Bangkok 集合",ll:ADA,q:"Adagio Bangkok Sukhumvit 39",e:"d1",by:"團體車"},{n:"美功鐵路市場",ll:MAE,q:"Maeklong Railway Market",e:"d2",by:"團體車回曼谷"},{n:"Jodd Fairs 查德夜市",ll:JODD,q:"Jodd Fairs Ratchada",e:"d3",by:"叫車回飯店"},{n:"飯店 Davis",ll:H,q:HOTEL}],
  ev:[
- {id:"m1",t:"07:30",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認；今天整天是 KKday 一日遊，白天不回飯店",place:HOTEL},
- {id:"m2",t:"08:30",tag:"walk",title:"前往集合點 Adagio Bangkok",d:"集合點在 BTS Phrom Phong E5（3 號出口）附近的 Adagio Bangkok 大廳，離 Davis 很近，可叫車或步行；預留 20–30 分鐘（實際距離待確認）",from:HOTEL,to:"Adagio Bangkok"},
- {id:"m3",t:"09:00",tag:"sight",title:"KKday 一日遊集合出發",d:"商品：美功鐵道市場＋丹嫩莎朵水上市場一日遊，行程約 8 小時（平日梯次：週一至週四）。請確認是否已預訂與憑證集合時間；行程可能因交通或天候調整，依導遊指示。商品連結："+KK,place:"Adagio Bangkok",must:1},
- {id:"m4",t:"11:00",tag:"sight",title:"美功鐵道市場",d:"看攤販收起攤位讓火車通過；火車時刻以現場為準（待確認）",place:"Maeklong Railway Market",must:1},
- {id:"m5",t:"12:00",tag:"sight",title:"丹嫩莎朵水上市場",d:"水上市場探險；船費與午餐是否含在團費內待確認",place:"Damnoen Saduak Floating Market",must:1},
- {id:"m6",t:"13:30",tag:"sight",title:"After the Rain 叢林景觀咖啡廳划船",d:"知名叢林景觀咖啡廳，體驗划船之旅",place:"After the Rain Coffee & Gallery"},
- {id:"m7",opt:["JODD FAIRS Ratchada", "17:00 散團後可逛手作飾品、吃烤雞。若在 MRT Phra Ram 9 下車，搭藍線一站到 Thailand Cultural Centre，再步行約 2 分鐘到 129 Ratchadaphisek Rd。若導遊直接送現址，可下車就逛。每日 17:00–翌日 01:00。", "JODD FAIRS Ratchada 129 Ratchadaphisek Road", "https://www.thailandtravel.or.jp/jodd-fairs/"],t:"17:00",tag:"sight",title:"17 點散團・依憑證確認下車點",d:"KKday 截圖寫「查德夜市（MRT 拉瑪 9 站）」，僅標到站區。泰國觀光局確認 Rama 9 舊場已於 2025 年 6 月底關閉。出發前向團方確認實際下車點。",place:"Phra Ram 9 MRT Bangkok"},
- {id:"m8",t:"20:30",tag:"taxi",title:"回飯店",d:"建議叫車（約 30–40 分，待確認）；或 MRT 從夜市搭 MRT 到 Sukhumvit，再轉 BTS Asok 到 Phrom Phong，再叫車／步行。路線與轉乘請用 Google Maps 確認",from:"JODD FAIRS Ratchada",to:HOTEL}]},
-{date:"2026-12-15",l:"12/15",wk:"二",city:"曼谷",title:"購物＋四面佛＋夜景",en:"SHOPPING & SKY BAR",
- route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車到 BTS Phrom Phong（約 5 分），BTS 到 Siam 約 15–20 分"},{n:"暹羅廣場",opt:["LOFT 生活選物", "Loft Siam Discovery"],ll:SIAM,q:"Siam Square Bangkok",by:"BTS 或叫車（約 10 分，待確認）"},{n:"四面佛",ll:ERA,q:"Erawan Shrine Bangkok",by:"步行，很近"},{n:"Big C Ratchadamri",ll:BIGC,q:"Big C Extra Ratchadamri Bangkok",by:"步行（約 5–10 分，待確認）"},{n:"Central World／Red Sky",ll:CW,q:"Red Sky Bar Centara Grand at CentralWorld",by:"叫車約 25–35 分"},{n:"飯店 Davis",ll:H,q:HOTEL}],
+ {id:"d1",t:"09:00",tag:"walk",title:"Adagio Bangkok 飯店大廳集合",d:"地址在 Sukhumvit 39 巷（Phrom Phong）",place:"Adagio Bangkok Sukhumvit 39"},
+ {id:"d2",t:"",tag:"sight",title:"美功鐵路行程一日遊",d:"內容與時間依訂購憑證、導遊指示",place:"Maeklong Railway Market"},
+ {id:"d3",t:"17:00",tag:"food",title:"Jodd Fairs 查德夜市",d:"下車點向團方確認（Rama 9 舊場已關，現址在 Ratchadaphisek 路）",place:"Jodd Fairs Ratchada"}]},
+{date:"2026-12-15",l:"12/15",wk:"二",city:"曼谷",title:"博物館＋逛街",en:"MUSEUM, SHOPPING & SKY BAR",
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車或 BTS 約 25–35 分（估）"},{n:"湯普森博物館",ll:JT,q:"Jim Thompson House Museum",e:"e1",by:"步行約 15 分（估）"},{n:"Pad Thai Mae Thong Bai",ll:PT,q:"Pad Thai Mae Thong Bai",e:"e2",by:"步行約 10–15 分（估）"},{n:"四面佛",ll:ERA,q:"Erawan Shrine Bangkok",e:"e3",by:"步行約 5–10 分（估）"},{n:"Big C（可不去）",ll:BIGC,q:"Big C Supercenter Ratchadamri",e:"e4",by:"過馬路步行約 5 分（估）"},{n:"Central World／Red Sky",ll:CW,q:"CentralWorld Bangkok",e:"e5",by:"叫車回飯店"},{n:"飯店 Davis",ll:H,q:HOTEL}],
  ev:[
- {id:"e1",t:"08:00",tag:"food",title:"飯店早餐",d:"房價是否含早餐待確認。平常日白天不回飯店，行李包帶齊再出門",place:HOTEL},
- {id:"e2",t:"10:30",tag:"taxi",title:"前往暹羅廣場",d:"叫車到 BTS Phrom Phong（約 5 分），搭 BTS 到 Siam 站（約 15–20 分）",from:HOTEL,to:"Siam Square Bangkok"},
- {id:"e3",opt:["LOFT 生活選物", "從 Siam Square One 西側經 Siam Center 連通走道，到 Siam Discovery 二樓約 8–12 分鐘。可挑文具、設計雜貨，再經空橋往四面佛。商場每日 10:00–22:00，店家未另列公休。", "Loft Siam Discovery", "https://www.siamdiscovery.co.th/en/getting-here"],t:"11:00",tag:"sight",title:"暹羅廣場",d:"逛街；午餐就近在商場內解決",place:"Siam Square Bangkok",must:1},
- {id:"e4",t:"14:30",tag:"sight",title:"四面佛（艾拉萬神壇）",d:"BTS Chit Lom 站旁；免費；約 06:00–23:00（各來源不一，待確認）",place:"Erawan Shrine Bangkok",must:1},
- {id:"e5",t:"15:30",tag:"sight",title:"Big C Ratchadamri",d:"買伴手禮、零食藥妝；營業時間待確認",place:"Big C Extra Ratchadamri Bangkok",must:1},
- {id:"e6",t:"17:30",tag:"sight",title:"Central World ・ Red Sky Bar",d:"Centara Grand 56 樓，約 16:00–01:00（待確認）；smart casual，不可穿短褲、拖鞋、背心；用餐建議訂位。晚餐可在 Central World 或 Red Sky Bar",place:"Red Sky Bar Centara Grand at CentralWorld",must:1},
- {id:"e7",t:"21:30",tag:"taxi",title:"回飯店、打包行李",d:"明天早上要去機場；回 Sukhumvit 24 建議叫車",from:"Centara Grand at CentralWorld Bangkok",to:HOTEL}]},
+ {id:"e1",t:"10:00",tag:"sight",title:"👀 湯普森博物館 (10點開門，人員講解 45分鐘)",d:"官網：每天 10:00–17:00，成人 ฿250；有網站寫導覽約 30–35 分",place:"Jim Thompson House Museum"},
+ {id:"e2",t:"11:30",tag:"food",title:"🍽️ 暹羅廣場 - Pad Thai Mae Thong Bai 蟹肉飯",d:"Google 地圖顯示 11:00–20:00",place:"Pad Thai Mae Thong Bai"},
+ {id:"e3",t:"",tag:"sight",title:"🛕 四面佛",place:"Erawan Shrine Bangkok"},
+ {id:"e4",t:"",tag:"sight",title:"🛍️ Big C (如果東西都買齊了，也可以不去~)",place:"Big C Supercenter Ratchadamri"},
+ {id:"e5",t:"",tag:"sight",title:"🛍️ Central World 逛街 (吃 Blendies / 買 Good Good / Gentlewoman / Mith香水）",d:"Blendies 在 7 樓 Beacon 區",place:"CentralWorld Bangkok"},
+ {id:"e6",t:"",tag:"food",title:"🍽️ Central World - Go Limited（米其林推薦）",d:"查到的是 7 樓「CO Limited」，約到 22:00（請確認是否同一家；米其林推薦待確認）",place:"CO Limited CentralWorld"},
+ {id:"e7",t:"",tag:"food",title:"🍷 Central World Red Sky Bar",d:"Centara Grand 高樓層，約 16:00／17:00 起到 01:00；smart casual，不可穿短褲、拖鞋、背心",place:"Red Sky Bar Centara Grand CentralWorld"}]},
 {date:"2026-12-16",l:"12/16",wk:"三",city:"曼谷",title:"返程",en:"DEPARTURE",
- route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車 45–60 分，或機場快線＋BTS 50–65 分"},{n:"素萬那普機場",ll:AIR,q:AIRP}],
+ route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 25–45 分（估）"},{n:"素萬那普機場",ll:AIR,q:AIRP,e:"z1"}],
  ev:[
- {id:"z1",t:"07:00",tag:"hotel",title:"退房",d:"退房時間 07:00–12:00，建議早出發",place:HOTEL},
- {id:"z2",t:"08:00",tag:"taxi",title:"前往素萬那普機場",d:"建議 08:00 出發：叫車約 45–60 分鐘，早上尖峰會更久；或機場快線＋BTS 約 50–65 分。國際線約 3 小時前（約 09:10）到機場較穩",from:HOTEL,to:AIRP},
- {id:"z3",t:"12:10",tag:"fly",title:"曼谷素萬那普 T1 起飛 CZ8076",d:"16:05 抵達深圳寶安 T3",place:AIRP}]}
+ {id:"z1",t:"09:00",tag:"taxi",title:"🚗 叫車去機場",d:"地圖估約 25–45 分。當天是泰國皇家火化大典特別假日，建議前一晚先預約車",from:HOTEL,to:AIRP},
+ {id:"z2",t:"12:10–16:05",tag:"fly",title:"✈️ 南方航空 CZ8076 曼谷飛深圳",d:"素萬那普 T1 → 深圳寶安 T3",place:AIRP}]}
 ];
 let done=new Set(ld("done",[])),custom=ld("custom",[]),act=ld("act",{}),ledger=ld("ledger",[]),photos=ld("photos",[]),cur=0;
-function evs(i){const d=days[i];return d.ev.concat(custom.filter(c=>c.day===i)).sort((a,b)=>{const x=/^\d/.test(a.t)?a.t:"99:99",y=/^\d/.test(b.t)?b.t:"99:99";return x<y?-1:x>y?1:0})}
+function evs(i){const L=days[i].ev.slice(),tm=e=>/^\d\d:\d\d/.test(e.t)?e.t.slice(0,5):"";custom.filter(c=>c.day===i).sort((a,b)=>(tm(a)||"99")<(tm(b)||"99")?-1:1).forEach(c=>{const k=tm(c)?L.findIndex(e=>tm(e)>tm(c)):-1;k<0?L.push(c):L.splice(k,0,c)});return L}
 const mapOf=e=>e.from?dir(e.from,e.to):maps(e.place||e.title+" Bangkok");
 
 // 頁籤
@@ -375,21 +358,21 @@ $$(".ov").forEach(o=>o.onclick=e=>{if(e.target===o)o.classList.remove("on")});
 // 日期＋行程
 function renderDays(){$("#days").innerHTML=days.map((d,i)=>`<button class="${i===cur?"on":""}" data-i="${i}"><small>DAY ${String(i+1).padStart(2,"0")}</small><b>${d.l}</b><small>${d.city}・週${d.wk}</small></button>`).join("");$$("#days button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderAll()})}
 function renderTL(){const L=evs(cur);$("#tl-h").textContent=days[cur].l+"（週"+days[cur].wk+"）行程";const tl=$("#tl");tl.style.animation="none";tl.offsetHeight;tl.style.animation="";
- tl.innerHTML=L.length?L.map(e=>`<div class="ev ${done.has(e.id)?"done":""}"><div class="top"><time>${e.t}</time><button class="ok" data-id="${e.id}" aria-label="完成">✓</button></div><span class="tag t-${e.tag}">${TAG[e.tag]}</span>${e.must?'<span class="must">必去</span>':""}<b>${e.title}</b><div class="sub">${e.d||""}</div>${e.opt?`<aside style="border-left:3px solid #24867c;padding:8px 12px;margin-top:10px"><small>順路可選</small><b>${e.opt[0]}</b><p>${e.opt[1]}</p><a href="${maps(e.opt[2])}" target="_blank" rel="noopener">Google Maps ↗</a>　<a href="${e.opt[3]}" target="_blank" rel="noopener">營業資料 ↗</a></aside>`:""}<div class="row"><a class="btn" style="padding:4px 10px;font-size:13px" target="_blank" rel="noopener" href="${mapOf(e)}">📍 地圖 ↗</a>${e.custom?`<button class="btn" style="padding:4px 10px;font-size:13px" data-del="${e.id}">刪除</button>`:""}</div></div>`).join(""):`<div class="ev"><time>整天</time><b>尚未安排</b><div class="sub">用下方「新增行程」，或到「探索」找想去的地方。</div></div>`;
+ tl.innerHTML=L.length?L.map(e=>`<div class="ev ${done.has(e.id)?"done":""}"><div class="top"><time>${e.t||"時間未定"}</time><button class="ok" data-id="${e.id}" aria-label="完成">✓</button></div><span class="tag t-${e.tag}">${TAG[e.tag]}</span>${e.must?'<span class="must">必去</span>':""}<b>${e.title}</b><div class="sub">${e.d||""}</div><div class="row"><a class="btn" style="padding:4px 10px;font-size:13px" target="_blank" rel="noopener" href="${mapOf(e)}">📍 地圖 ↗</a>${e.custom?`<button class="btn" style="padding:4px 10px;font-size:13px" data-del="${e.id}">刪除</button>`:""}</div></div>`).join(""):`<div class="ev"><time>整天</time><b>尚未安排</b><div class="sub">用下方「新增行程」，或到「探索」找想去的地方。</div></div>`;
  $$(".ok").forEach(b=>b.onclick=()=>{const id=b.dataset.id;done.has(id)?done.delete(id):done.add(id);sv("done",[...done]);renderAll()});
  $$("[data-del]").forEach(b=>b.onclick=()=>{custom=custom.filter(c=>c.id!==b.dataset.del);sv("custom",custom);renderAll()})}
 function renderNext(){const L=evs(cur),n=L.filter(e=>done.has(e.id)).length,nx=L.find(e=>!done.has(e.id));
  $("#nx-e").textContent="NEXT STOP · 下一站　DAY "+String(cur+1).padStart(2,"0")+" · "+n+"/"+L.length;
- if(nx){$("#nx-t").textContent=nx.title;$("#nx-d").textContent=nx.t+(nx.d?"・"+nx.d:"");$("#nx-map").href=mapOf(nx);$("#nx-map").style.display=""}
+ if(nx){$("#nx-t").textContent=nx.title;$("#nx-d").textContent=[nx.t,nx.d].filter(Boolean).join("・");$("#nx-map").href=mapOf(nx);$("#nx-map").style.display=""}
  else{$("#nx-t").textContent=L.length?"今天都完成了 🎉":"這天還沒有安排";$("#nx-d").textContent="";$("#nx-map").style.display="none"}}
 function renderHero(){const d=days[cur];$("#h-chip").textContent="BANGKOK · DAY "+String(cur+1).padStart(2,"0");$("#h-en").textContent=d.en;$("#h-title").textContent=d.title;$("#h-date").textContent=d.date.replace(/-/g,".")+"（週"+d.wk+"）"}
-function renderTransit(){const L=evs(cur),mv=L.filter(e=>e.tag==="taxi"||e.tag==="fly"||e.from);$("#tr-day").textContent=days[cur].l+"（週"+days[cur].wk+"）";
- const nx=mv.find(e=>!done.has(e.id))||mv[0];if(nx){$("#tm-t").textContent=nx.title;$("#tm-d").textContent=nx.t+"・預排";$("#tm-map").href=mapOf(nx)}else{$("#tm-t").textContent="這天沒有預排的移動";$("#tm-d").textContent="";$("#tm-map").removeAttribute("href")}
- $("#moves").innerHTML=mv.length?mv.map(e=>`<div class="card"><span class="tag t-${e.tag}">${TAG[e.tag]}</span><b>${e.title}</b><div class="sub">${e.t}・${e.d||""}</div><div class="row"><a class="btn" target="_blank" rel="noopener" href="${mapOf(e)}">查看路線 ↗</a></div></div>`).join(""):`<div class="card sub">這天沒有交通項目。到「今天」新增行程並選「交通」。</div>`}
+function renderTransit(){const d=days[cur],R=d.route,legs=R.slice(1).map((b,i)=>({a:R[i],b,by:R[i].by||""})),extra=custom.filter(c=>c.day===cur&&c.tag==="taxi");$("#tr-day").textContent=d.l+"（週"+d.wk+"）";
+ const nx=legs.find(g=>!g.b.e||!done.has(g.b.e));if(nx){$("#tm-t").textContent=nx.a.n+" → "+nx.b.n;$("#tm-d").textContent=nx.by+"・預排";$("#tm-map").href=dir(nx.a.q,nx.b.q)}
+ $("#moves").innerHTML=legs.map((g,i)=>`<div class="card"><span class="tag t-taxi">第 ${i+1} 段</span><b>${g.a.n} → ${g.b.n}</b><div class="sub">${g.by}</div><div class="row"><a class="btn" target="_blank" rel="noopener" href="${dir(g.a.q,g.b.q)}">查看路線 ↗</a></div></div>`).join("")+extra.map(e=>`<div class="card"><span class="tag t-taxi">自行新增</span><b>${e.title}</b><div class="sub">${e.t}・${e.d||""}</div><div class="row"><a class="btn" target="_blank" rel="noopener" href="${mapOf(e)}">查看路線 ↗</a></div></div>`).join("")}
 
 // 每日路線圖
-const gdir=d=>{const R=d.route,pt=x=>x.ll?x.ll[0]+","+x.ll[1]:x.q,o=encodeURIComponent(pt(R[0])),de=encodeURIComponent(pt(R[R.length-1])),w=R.slice(1,-1).flatMap(p=>p.opt?[pt(p),p.opt[1]]:[pt(p)]).map(encodeURIComponent).join("%7C");return "https://www.google.com/maps/dir/?api=1&origin="+o+"&destination="+de+(w?"&waypoints="+w:"")+"&travelmode=driving"};
-function rmSvg(d){const R=d.route.flatMap(p=>p.opt?[{...p,by:"順路可選，見時間軸步行指引"},{n:"↳ "+p.opt[0],by:p.by}]:[p]),n=R.length,W=360,gap=74,Hh=gap*(n-1)+56;let o=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${d.l} 路線圖">`;
+const gdir=d=>{const R=d.route,pt=x=>x.ll?x.ll[0]+","+x.ll[1]:x.q,o=encodeURIComponent(pt(R[0])),de=encodeURIComponent(pt(R[R.length-1])),w=R.slice(1,-1).map(pt).map(encodeURIComponent).join("%7C");return "https://www.google.com/maps/dir/?api=1&origin="+o+"&destination="+de+(w?"&waypoints="+w:"")+"&travelmode=driving"};
+function rmSvg(d){const R=d.route,n=R.length,W=360,gap=74,Hh=gap*(n-1)+56;let o=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${d.l} 路線圖">`;
  R.forEach((p,i)=>{const y=28+i*gap;if(i<n-1){o+=`<line x1="30" y1="${y+16}" x2="30" y2="${y+gap-16}" stroke="var(--hd2)" stroke-width="3" stroke-dasharray="6 6"/><text x="48" y="${y+gap/2+4}" font-size="12" fill="var(--ink)" opacity=".75">${p.by||""}</text>`}
   const home=/飯店/.test(p.n);o+=`<circle cx="30" cy="${y}" r="15" fill="${home?"var(--hd)":"var(--card)"}" stroke="var(--hd)" stroke-width="3"/><text x="30" y="${y+5}" text-anchor="middle" font-size="14" fill="${home?"#fff":"var(--hd)"}" font-weight="bold">${i+1}</text><text x="54" y="${y+5}" font-size="16" fill="var(--ink)" font-weight="bold">${p.n}</text>`});
  return o+"</svg>"}
@@ -404,7 +387,7 @@ function loadLeaflet(){if(window.L){rmLeaflet();return}if(rmLoading||!navigator.
  const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);
  const j=document.createElement("script");j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";j.onload=()=>{rmLoading=false;rmLeaflet()};j.onerror=()=>{rmLoading=false};document.head.appendChild(j)}
 function renderRoute(){const d=days[cur];$("#rm-h").textContent=d.l+"（週"+d.wk+"）路線圖";const sv_=$("#rm-svg");sv_.className="";sv_.offsetHeight;sv_.className="rmn";sv_.innerHTML=rmSvg(d);$("#rm-g").href=gdir(d);
- $("#rm-note").textContent=(cur===0?"第一天：入住放行李後出門，晚上才回飯店。":cur===5?"返程日。":"白天中間不回飯店，只有晚上回去。")+"　步行時間為估算。手機版若省略中途點，可用時間軸上的單站地圖。Google Maps 預設開車路線，要搭捷運請在地圖內切換。"+(cur===3?" 集合點、After the Rain、Jodd Fairs 的座標未查證，所以不在地圖上標點。":"");
+ $("#rm-note").textContent="車程、步行時間為估算。手機版若省略中途點，請到「交通」分頁逐段查。Google Maps 預設開車路線，要搭捷運或船請在地圖內切換。";
  if(window.L)rmLeaflet();else{$("#rm-map").style.display="none";loadLeaflet()}}
 function renderAll(){renderDays();renderHero();renderNext();renderTL();renderTransit();renderRoute();weather()}
 
@@ -412,7 +395,7 @@ function renderAll(){renderDays();renderHero();renderNext();renderTL();renderTra
 $("#a-go").onclick=()=>{const t=$("#a-title").value.trim();if(!t)return;custom.push({id:"c"+Date.now(),day:cur,custom:1,t:$("#a-t").value||"待排",tag:$("#a-tag").value,title:t,d:$("#a-place").value,place:$("#a-place").value||t+" Bangkok",must:$("#a-must").checked});sv("custom",custom);$("#a-title").value=$("#a-place").value="";$("#a-must").checked=false;renderAll()};
 
 // 提醒輪播
-const tips=[["交通","12/16 班機 12:10 起飛，退房日請早點出發（07:00 起可退房）。"],["提醒","曼谷午後常有雷陣雨，包包放一把折傘。"],["提醒","11:10 抵達、14:00 才能入住；要不要先寄放行李，請向飯店確認。"],["交通","叫計程車請司機跳錶，或先用叫車 App 看價格。"],["提醒","大皇宮、臥佛寺要遮肩膀與膝蓋；Red Sky Bar 不可穿短褲拖鞋。"],["提醒","12/11 晚上 20:45 曼谷大橋煙火；暹羅博物館週一休館，排在 12/13（日）。"],["提醒","12/14（一）整天是 KKday 美功＆水上市場一日遊，出發前確認憑證與集合時間。"]];let ti=0;
+const tips=[["注意","大皇宮 12/11 15:00：官網售票只到 15:30，向淘寶賣家確認集合時間。"],["注意","12/12 老城區有皇家儀式彩排，去金山寺、泰拳請提早出發。"],["提醒","12/13 20:45 紀念大橋煙火；NAGIYA 室外座位建議先訂。"],["提醒","12/14（一）09:00 Adagio Bangkok 飯店大廳集合。"],["提醒","大皇宮、臥佛寺要遮肩膀與膝蓋；Red Sky Bar 不可穿短褲拖鞋。"],["交通","12/16 9:00 叫車去機場，12:10 起飛。當天是泰國特別假日。"],["提醒","曼谷午後可能下雨，包包放一把折傘。"]];let ti=0;
 function tick2(){const t=tips[ti%tips.length];$("#tk-b").textContent=t[0];$("#tk-t").textContent=t[1];$("#tk-c").textContent=(ti%tips.length+1)+" / "+tips.length}
 $("#ticker").onclick=()=>{ti++;tick2()};tick2();setInterval(()=>{ti++;tick2()},6000);
 
@@ -435,8 +418,8 @@ function weather(){if(wxData===null){wxData=false;fetch("https://api.open-meteo.
 // 美食／景點
 const food=[["🍜","泰式料理","Thai restaurant"],["🍢","街頭小吃","street food"],["🥭","甜點","mango sticky rice dessert"],["☕","咖啡","cafe"],["🦐","海鮮","seafood restaurant"],["🍻","酒吧","bar rooftop"],["💆","按摩","Thai massage"],["🛍️","伴手禮","souvenir shop"]];
 $("#food").innerHTML=food.map((f,i)=>`<a class="tile" data-f="1" target="_blank" rel="noopener" href="${maps(f[2]+" near "+HOTEL)}"><i>${f[0]}</i><b>${f[1]}</b><span>搜尋飯店附近 ↗</span></a>`).join("");
-const pl=[["🛕","寺廟","temple Bangkok"],["🏬","購物中心","shopping mall Bangkok"],["🛶","河岸／水上市場","Chao Phraya riverside Bangkok"],["🌳","公園","park Bangkok"],["🌃","夜市","night market Bangkok"],["🖼️","博物館","museum Bangkok"]];
-$("#places").innerHTML=pl.map(f=>`<a class="tile" target="_blank" rel="noopener" href="${maps(f[2])}"><i>${f[0]}</i><b>${f[1]}</b><span>搜尋曼谷 ↗</span></a>`).join("");
+const pl=[["🛕","大皇宮","Grand Palace Bangkok"],["🛍️","Asiatique","Asiatique The Riverfront"],["🛍️","洽圖洽","Chatuchak Weekend Market"],["🛕","金山寺","Wat Saket Golden Mount"],["🥊","Rajadamnern","Rajadamnern Stadium Bangkok"],["⛲️","倫批尼公園","Lumphini Park Bangkok"],["🛕","臥佛寺","Wat Pho Bangkok"],["👀","暹羅博物館","Museum Siam Bangkok"],["🛕","鄭王廟","Wat Arun Bangkok"],["🎆","紀念大橋","Memorial Bridge Bangkok"],["🍜","Jodd Fairs","Jodd Fairs Ratchada"],["👀","湯普森博物館","Jim Thompson House Museum"],["🛕","四面佛","Erawan Shrine Bangkok"],["🏬","Central World","CentralWorld Bangkok"]];
+$("#places").innerHTML=pl.map(f=>`<a class="tile" target="_blank" rel="noopener" href="${maps(f[2])}"><i>${f[0]}</i><b>${f[1]}</b><span>Google Maps ↗</span></a>`).join("");
 $$("#food a").forEach(a=>a.addEventListener("click",()=>{act.food=1;sv("act",act)}));
 $(".tile[href]");document.addEventListener("click",e=>{if(e.target.closest("#moves a,#tm-map,#nx-map"))act.route=1,sv("act",act)});
 
