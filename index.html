@@ -266,7 +266,7 @@ nav.tabs button.on{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--hd2);a
 <div class="frm"><input type="text" class="full" id="p-cap" placeholder="這張照片的筆記（選填）"><input type="file" class="full" id="p-f" accept="image/*"></div><div class="photos" id="p-list"></div></div></div>
 <div class="ov" id="o-ach"><div class="sheet"><h3>冒險成就</h3><div class="badges" id="badges"></div></div></div>
 <div class="ov" id="o-poster"><div class="sheet"><h3>紀念海報</h3><canvas id="cv" width="1080" height="1350" style="width:100%;border-radius:16px;border:2px solid var(--line)"></canvas><div class="row"><button class="btn main" id="po-dl">下載 PNG</button></div></div></div>
-<div class="ov" id="o-lists"><div class="sheet"><h3>待辦</h3><ul class="chk" data-key="todo2" data-items="確認淘寶跟團（12/11 大皇宮）集合時間地點|確認 KK Day 人妖秀（12/11 21:00）憑證|準備 600 美金（12/11 SuperRich 換匯）|泰拳（12/12）票|NAGIYA（12/13）訂室外座位|確認 12/14 一日遊憑證（09:00 Adagio Bangkok）|預約 12/16 9:00 去機場的車"></ul>
+<div class="ov" id="o-lists"><div class="sheet"><h3>待辦</h3><ul class="chk" data-key="todo2" data-items="確認淘寶跟團（12/11 大皇宮）集合時間地點|確認 KK Day 人妖秀（12/11 21:00）憑證|準備 600 美金（12/11 SuperRich 換匯）|泰拳（12/12）票|NAGIYA（12/13 20:00，桌號 C10）已訂位，訂金 900 泰銖已付|確認 12/14 一日遊憑證（09:00 Adagio Bangkok）|預約 12/16 9:00 去機場的車|12/13 帶 2,100 泰銖（現場支付）"></ul>
 <h3 style="margin-top:14px">出發前清單</h3><ul class="chk" data-key="before" data-items="護照效期與入境規定確認|依規定備妥入境所需資料|航班線上值機、確認登機口|手機網路（eSIM／漫遊）設定好|信用卡國外刷卡額度與通知|訂房確認信與機票截圖存手機"></ul>
 <h3 style="margin-top:14px">行李清單</h3><ul class="chk" data-key="pack" data-items="護照、機票、訂房確認|手機、充電器、行動電源|萬用轉接頭|夏季輕便衣物、薄外套（室內冷氣強）|防曬、雨具、舒適步行鞋|個人藥品與盥洗用品"></ul></div></div>
 <div class="ov" id="o-offline"><div class="sheet"><h3>離線資訊卡</h3><p class="sub">沒網路時用：請先截圖存進相簿。</p>
@@ -320,7 +320,7 @@ const days=[
  {id:"c3",t:"13:00",tag:"sight",title:"🛕 臥佛寺",d:"需遮肩膀與膝蓋。緊鄰大皇宮，火化大典前的管制出發前再確認",place:"Wat Pho Bangkok"},
  {id:"c4",t:"15:00",tag:"sight",title:"👀 暹羅博物館（時間來不及 可不去）",d:"週二至日 10:00–18:00",place:"Museum Siam Bangkok"},
  {id:"c5",t:"17:00",tag:"sight",title:"🛕 鄭王廟(17:30 最後入場,搭船去晚餐）",d:"08:00–18:00，門票 ฿200",place:"Wat Arun Bangkok"},
- {id:"c6",t:"19:30",tag:"food",title:"🍽️ NAGIYA Yodpiman Riverwalk 坐室外河邊等看煙火",d:"2 樓日式居酒屋，Google 地圖顯示週日 17:00–23:00。煙火夜建議先訂室外座位：080-823-7727／LINE @nagiyariverwalk",place:"NAGIYA Yodpiman Riverwalk"},
+ {id:"c6",t:"20:00",tag:"food",title:"🍽️ NAGIYA Yodpiman Riverwalk 晚餐等看煙火（已訂位）",d:"2 樓日式居酒屋，Google 地圖顯示週日 17:00–23:00。已訂位：20:00 入座，桌號 C10；訂金已付 900 泰銖，現場再付 2,100 泰銖。聯絡店家：080-823-7727／LINE @nagiyariverwalk",place:"NAGIYA Yodpiman Riverwalk"},
  {id:"c7",t:"20:45",tag:"sight",title:"🎆 紀念大橋煙火",d:"Vijit Chao Phraya 2026：紀念大橋週六日 20:45，12/13 是最後一晚；免費，可能因天候或活動調整",place:"Memorial Bridge Bangkok"}]},
 {date:"2026-12-14",l:"12/14",wk:"一",city:"曼谷",title:"美功一日遊",en:"MAEKLONG DAY TOUR",
  route:[{n:"飯店 Davis",ll:H,q:HOTEL,by:"叫車約 10–15 分（估）"},{n:"Adagio Bangkok 集合",ll:ADA,q:"Adagio Bangkok Sukhumvit 39",e:"d1",by:"團體車"},{n:"美功鐵路市場",ll:MAE,q:"Maeklong Railway Market",e:"d2",by:"團體車回曼谷"},{n:"Jodd Fairs 查德夜市",ll:JODD,q:"Jodd Fairs Ratchada",e:"d3",by:"叫車回飯店"},{n:"飯店 Davis",ll:H,q:HOTEL}],
@@ -395,7 +395,7 @@ function renderAll(){renderDays();renderHero();renderNext();renderTL();renderTra
 $("#a-go").onclick=()=>{const t=$("#a-title").value.trim();if(!t)return;custom.push({id:"c"+Date.now(),day:cur,custom:1,t:$("#a-t").value||"待排",tag:$("#a-tag").value,title:t,d:$("#a-place").value,place:$("#a-place").value||t+" Bangkok",must:$("#a-must").checked});sv("custom",custom);$("#a-title").value=$("#a-place").value="";$("#a-must").checked=false;renderAll()};
 
 // 提醒輪播
-const tips=[["注意","大皇宮 12/11 15:00：官網售票只到 15:30，向淘寶賣家確認集合時間。"],["注意","12/12 老城區有皇家儀式彩排，去金山寺、泰拳請提早出發。"],["提醒","12/13 20:45 紀念大橋煙火；NAGIYA 室外座位建議先訂。"],["提醒","12/14（一）09:00 Adagio Bangkok 飯店大廳集合。"],["提醒","大皇宮、臥佛寺要遮肩膀與膝蓋；Red Sky Bar 不可穿短褲拖鞋。"],["交通","12/16 9:00 叫車去機場，12:10 起飛。當天是泰國特別假日。"],["提醒","曼谷午後可能下雨，包包放一把折傘。"]];let ti=0;
+const tips=[["注意","大皇宮 12/11 15:00：官網售票只到 15:30，向淘寶賣家確認集合時間。"],["注意","12/12 老城區有皇家儀式彩排，去金山寺、泰拳請提早出發。"],["提醒","12/13 NAGIYA 已訂位：20:00 入座，桌號 C10；20:45 紀念大橋煙火。"],["提醒","12/13 帶 2,100 泰銖（現場支付）。"],["提醒","12/14（一）09:00 Adagio Bangkok 飯店大廳集合。"],["提醒","大皇宮、臥佛寺要遮肩膀與膝蓋；Red Sky Bar 不可穿短褲拖鞋。"],["交通","12/16 9:00 叫車去機場，12:10 起飛。當天是泰國特別假日。"],["提醒","曼谷午後可能下雨，包包放一把折傘。"]];let ti=0;
 function tick2(){const t=tips[ti%tips.length];$("#tk-b").textContent=t[0];$("#tk-t").textContent=t[1];$("#tk-c").textContent=(ti%tips.length+1)+" / "+tips.length}
 $("#ticker").onclick=()=>{ti++;tick2()};tick2();setInterval(()=>{ti++;tick2()},6000);
 
