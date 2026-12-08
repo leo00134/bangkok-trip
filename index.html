@@ -229,7 +229,7 @@ nav.tabs button.on{background:var(--on);color:#fff}
 <main class="panel" id="p-prep">
 <div class="ptitle"><div class="eyebrow">CHECKLIST</div><h2>準備清單</h2></div>
 <div class="card"><h3>待辦</h3><ul class="chk" data-key="todo2" data-items="確認淘寶跟團（12/11 大皇宮）集合時間地點|確認 KK Day 人妖秀（12/11 21:00）憑證|準備 600 美金（12/11 SuperRich 換匯）|泰拳（12/12）票|NAGIYA（12/13 20:00，桌號 C10）已訂位，訂金 900 泰銖已付|確認 12/14 一日遊憑證（09:00 Adagio Bangkok）|預約 12/16 9:00 去機場的車|12/13 帶 2,100 泰銖（現場支付）"></ul></div>
-<div class="card"><h3>出發前清單</h3><ul class="chk" data-key="before" data-items="護照效期與入境規定確認|依規定備妥入境所需資料|航班線上值機、確認登機口|手機網路（eSIM／漫遊）設定好|信用卡國外刷卡額度與通知|訂房確認信與機票截圖存手機"></ul></div>
+<div class="card"><h3>出發前清單</h3><ul class="chk" data-key="before" data-items="護照效期與入境規定確認|依規定備妥入境所需資料|航班線上值機、確認登機口|手機網路（eSIM／漫遊）設定好|信用卡國外刷卡額度與通知|訂房確認信與機票截圖存手機|泰國入境卡 TDAC：2 人已於 12/08 線上提交（抵達 12/11），QR 截圖存相簿"></ul></div>
 <div class="card"><h3>行李清單</h3><ul class="chk" data-key="pack" data-items="護照、機票、訂房確認|手機、充電器、行動電源|萬用轉接頭|夏季輕便衣物、薄外套（室內冷氣強）|防曬、雨具、舒適步行鞋|個人藥品與盥洗用品"></ul></div>
 </main>
 
@@ -253,7 +253,7 @@ nav.tabs button.on{background:var(--on);color:#fff}
 <p><b>CZ8075</b> 12/11 09:00 深圳 T3 → 11:10 曼谷 T1<br><b>CZ8076</b> 12/16 12:10 曼谷 T1 → 16:05 深圳 T3</p>
 <p style="margin-top:8px"><b>曼谷戴維斯酒店（Davis Bangkok）</b><br>88 Sukhumvit 24, Klongtoey, Bangkok 10110<br>+66 2 260 8000<br>入住 12/11 14:00 後・退房 12/16 12:00 前</p>
 <p style="margin-top:8px"><b>12/14（一）美功鐵路一日遊</b>：09:00 Adagio Bangkok 飯店大廳集合<br><b>12/16（三）</b>：09:00 叫車去機場</p>
-<p style="margin-top:8px">機票訂單：1128152616328715<br>旅遊警察 1155・報警 191・救護 1669</p></div></div>
+<p style="margin-top:8px">機票訂單：1128152616328715<br>旅遊警察 1155・報警 191・救護 1669</p><p style="margin-top:8px"><b>泰國入境卡 TDAC</b>：2 人已於 12/08 線上提交，QR 截圖存相簿</p></div></div>
 <div class="ov" id="o-sos"><div class="sheet"><h3 style="color:#c0392b">旅行 SOS</h3>
 <p><b>緊急電話（泰國）</b></p>
 <div class="row"><a class="btn" href="tel:1155">旅遊警察 1155</a><a class="btn" href="tel:191">報警 191</a><a class="btn" href="tel:1669">救護 1669</a></div>
@@ -280,7 +280,7 @@ const days=[
  route:[{n:"素萬那普機場（換匯）",ll:AIR,q:AIRP,by:"叫車約 30–60 分（估）"},{n:"The Davis Bangkok",ll:H,q:HOTEL,e:"a3",by:"叫車約 20–55 分（估）"},{n:"大皇宮＋玉佛寺",ll:GP,q:"Grand Palace Bangkok",e:"a4",by:"叫車約 30–45 分（估）"},{n:"Asiatique 河濱夜市",ll:ASI,q:"Asiatique The Riverfront",e:"a5",by:"園區內步行"},{n:"Calypso Cabaret",ll:CAL,q:"Calypso Cabaret Asiatique",e:"a7",by:"叫車回飯店"},{n:"飯店 Davis",ll:H,q:HOTEL}],
  ev:[
  {id:"a0",t:"06:00",tag:"taxi",title:"🚗 6:00 出門",d:"前往深圳寶安 T3（航班 09:00 起飛）",place:"Shenzhen Bao'an International Airport Terminal 3"},
- {id:"a1",t:"09:00–11:10",tag:"fly",title:"✈️ 南方航空 CZ8075 深圳飛曼谷",d:"深圳寶安 T3 → 曼谷素萬那普 T1",place:AIRP},
+ {id:"a1",t:"09:00–11:10",tag:"fly",title:"✈️ 南方航空 CZ8075 深圳飛曼谷",d:"深圳寶安 T3 → 曼谷素萬那普 T1。入境卡 TDAC 已於 12/08 線上提交（2 人），入境時出示 QR 截圖",place:AIRP},
  {id:"a2",t:"",tag:"walk",title:"💰 SuperRich 換匯 600美金",d:"領完行李到 B 層。B 層在機場快線旁，櫃台品牌不只一家；查到 SuperRich Thailand 機場櫃台 06:00–23:00",place:"SuperRich Suvarnabhumi Airport B Floor"},
  {id:"a3",t:"",tag:"hotel",title:"🏨 The Davis Bangkok",d:"88 Sukhumvit 24。入住時間 14:00 起，早到可詢問寄放行李",place:HOTEL},
  {id:"a4",t:"15:00",tag:"sight",title:"🛕 大皇宮 + 玉佛寺（淘寶跟團）",d:"⚠️ 官網寫售票只到 15:30、園區 16:30 關，請向淘寶賣家確認集合時間地點與是否含票（待確認）。需遮肩膀與膝蓋。12 月中有皇家火化大典，出發前再確認當天有開。Back Up：ICONSIAM（若大皇宮當天不開放或跟團有變）",place:"Grand Palace Bangkok"},
