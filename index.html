@@ -144,6 +144,21 @@ nav.tabs button.on{background:var(--on);color:#fff}
 .photos img{width:100%;height:120px;object-fit:cover;display:block}.photos figcaption{padding:5px 8px;font-size:12px}
 .credit{font-size:12px;color:var(--mut);text-align:center;margin:18px 8px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 滿版（2026-12-10）：body 不再限寬，內距用 clamp，桌機卡片自動多欄 */
+:root{--pad:clamp(14px,4vw,64px)}
+body{max-width:none;width:100%;margin:0}
+.panel{padding:0 var(--pad)}
+.hero,.mapwrap{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad))}
+#p-home .hero{height:clamp(340px,40vw,520px)}
+nav.tabs{max-width:clamp(540px,60vw,760px);left:50%;right:auto;width:calc(100% - 20px);transform:translateX(-50%)}
+#top{right:max(14px,var(--pad))}
+.sheet{max-width:clamp(560px,60vw,820px)}
+@media(min-width:900px){
+#p-home .overlap{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:0 18px;align-items:start}
+#p-guide .list,#g-food .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 18px;align-items:start}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#p-me,#p-list{}
+}
 </style>
 </head>
 <body>
